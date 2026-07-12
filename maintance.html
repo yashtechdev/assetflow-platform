@@ -1,0 +1,531 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AssetFlow | Maintenance Module</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Design System Tokens & Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#f3f0ee",
+                    "secondary-fixed": "#dce2f3",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#b5bbc3",
+                    "surface-bright": "#fcf9f6",
+                    "on-primary-container": "#454d3f",
+                    "on-surface": "#1c1c1a",
+                    "inverse-primary": "#c1c9b8",
+                    "primary-fixed": "#dde5d3",
+                    "on-tertiary-container": "#454b52",
+                    "tertiary": "#595f66",
+                    "surface-dim": "#dcd9d7",
+                    "surface-tint": "#596153",
+                    "surface-container-high": "#eae8e5",
+                    "error-container": "#ffdad6",
+                    "background": "#fcf9f6",
+                    "outline-variant": "#c5c7bf",
+                    "on-primary-fixed": "#171e13",
+                    "on-secondary-fixed-variant": "#404754",
+                    "on-tertiary-fixed-variant": "#41474e",
+                    "on-secondary": "#ffffff",
+                    "surface": "#fcf9f6",
+                    "surface-variant": "#e5e2df",
+                    "on-surface-variant": "#454841",
+                    "inverse-surface": "#31302f",
+                    "surface-container-low": "#f6f3f0",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-background": "#1c1c1a",
+                    "primary-fixed-dim": "#c1c9b8",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#dce2f3",
+                    "on-tertiary-fixed": "#161c22",
+                    "surface-container": "#f0edeb",
+                    "primary-container": "#b5bdac",
+                    "on-secondary-fixed": "#151c27",
+                    "surface-container-highest": "#e5e2df",
+                    "secondary-fixed-dim": "#c0c7d6",
+                    "secondary": "#585f6c",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#5e6572",
+                    "on-primary-fixed-variant": "#41493c",
+                    "outline": "#757871",
+                    "tertiary-fixed-dim": "#c1c7cf",
+                    "primary": "#596153",
+                    "tertiary-fixed": "#dde3eb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "80px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "lg": "48px",
+                    "container-max": "1440px",
+                    "sm": "12px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #FCF8F0;
+            font-family: 'Inter', sans-serif;
+            color: #1c1c1a;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        .maintenance-timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 24px;
+            bottom: -24px;
+            width: 2px;
+            background: #E2E8F0;
+        }
+        .maintenance-timeline-item:last-child::after {
+            display: none;
+        }
+    </style>
+</head>
+<body class="flex overflow-hidden">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="hidden md:flex h-screen w-72 flex-col fixed left-0 top-0 z-50 py-6 bg-surface-container-lowest dark:bg-surface-container-low border-r border-outline-variant font-label-md text-label-md">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md text-primary tracking-tight">AssetFlow</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant opacity-70">Enterprise Resource Planning</p>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto px-4 space-y-1">
+<div class="px-2 mb-2 text-[11px] font-bold text-on-surface-variant/50 uppercase tracking-tighter">Core Management</div>
+<!-- Dynamic Navigation Mapping from JSON -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-150" href="{{DATA:SCREEN:SCREEN_24}}">
+<span class="material-symbols-outlined">dashboard</span>Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-150" href="{{DATA:SCREEN:SCREEN_11}}">
+<span class="material-symbols-outlined">inventory_2</span>Assets
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-primary font-semibold border-r-4 border-primary bg-surface-container-high transition-all active:scale-95 duration-150" href="{{DATA:SCREEN:SCREEN_23}}">
+<span class="material-symbols-outlined">build</span>Maintenance
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-150" href="{{DATA:SCREEN:SCREEN_27}}">
+<span class="material-symbols-outlined">analytics</span>Reports &amp; Analytics
+            </a>
+<div class="pt-6 px-2 mb-2 text-[11px] font-bold text-on-surface-variant/50 uppercase tracking-tighter">System</div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>Settings
+            </a>
+</nav>
+<div class="mt-auto px-4 pt-6 border-t border-outline-variant/30">
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">add</span>New Asset
+            </button>
+<a href="{{DATA:SCREEN:SCREEN_2}}" class="flex items-center gap-3 mt-6 px-4 hover:bg-surface-container rounded-xl transition-all">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate technician in a clean workspace, soft lighting, minimalist office background, high-end photography style, asset manager persona." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACiDhPn42qeMgWBCeOy6_COC1FmU99qwgaWRkmwyWtnD4u_XaAMaBAHUnW_OwAOcpYks8HokE5cTRXABfxmHi5eDjRUu9pMr6Qwl4zLUqTCs9zWXuGsDDqb7xGfTwtASF3E-1WDzxa4hoQRpQUPyFfVPM8Wo39qOj87fHwnIAMXEB983wMSTTsxgz6zcJ-S_YJh_E9AFsBi6lb4SiO4mley7z_iUPVV1oiEaimjgG1e_fuSjAao1SuY9KXTmhRkEUP11_Ig2wlbpg">
+</div>
+<div>
+<p class="text-label-md font-bold">Alex Rivera</p>
+<p class="text-[10px] text-on-surface-variant">Maintenance Lead</p>
+</div>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-72 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar (Authority: JSON) -->
+<header class="h-16 w-full flex justify-between items-center px-gutter bg-surface-bright shadow-sm z-40">
+<div class="flex items-center gap-6">
+<h2 class="font-headline-md text-headline-md text-primary">Maintenance</h2>
+<div class="hidden lg:flex relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant opacity-60">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-body-md focus:ring-2 focus:ring-primary-container w-80 transition-all" placeholder="Search maintenance logs..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors relative">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface-bright"></span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Canvas Area -->
+<div class="flex-1 overflow-y-auto p-gutter bg-[#FCF8F0]">
+<div class="max-w-[1440px] mx-auto space-y-gutter">
+<!-- 1. Maintenance Dashboard (Metrics) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.04)] flex items-center justify-between group hover:border-primary-container transition-colors">
+<div>
+<p class="text-on-surface-variant text-label-md font-medium">Pending Repairs</p>
+<h3 class="text-display-lg font-display-lg text-primary mt-1">12</h3>
+<p class="text-[12px] text-error flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +2 since yesterday
+                            </p>
+</div>
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.04)] flex items-center justify-between group hover:border-primary-container transition-colors">
+<div>
+<p class="text-on-surface-variant text-label-md font-medium">Total Downtime</p>
+<h3 class="text-display-lg font-display-lg text-primary mt-1">4.2<span class="text-headline-md font-normal ml-1">h</span></h3>
+<p class="text-[12px] text-primary flex items-center gap-1 mt-2 opacity-70">
+<span class="material-symbols-outlined text-[14px]">info</span> Monthly average 3.8h
+                            </p>
+</div>
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined">timer_off</span>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.04)] flex items-center justify-between group hover:border-primary-container transition-colors">
+<div>
+<p class="text-on-surface-variant text-label-md font-medium">Completed This Month</p>
+<h3 class="text-display-lg font-display-lg text-primary mt-1">148</h3>
+<p class="text-[12px] text-primary flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> 94% on-schedule
+                            </p>
+</div>
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-gutter">
+<!-- 2. Maintenance Table & Requests -->
+<div class="xl:col-span-2 space-y-gutter">
+<div class="bg-white rounded-xl border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h4 class="font-headline-md text-headline-md">Active Maintenance Jobs</h4>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">filter_list</span></button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">download</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-label-sm uppercase tracking-wider text-on-surface-variant/70">
+<tr>
+<th class="px-6 py-4 font-semibold">Asset</th>
+<th class="px-6 py-4 font-semibold">Request Date</th>
+<th class="px-6 py-4 font-semibold">Technician</th>
+<th class="px-6 py-4 font-semibold text-center">Priority</th>
+<th class="px-6 py-4 font-semibold">Status</th>
+<th class="px-6 py-4"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 text-body-md">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A high-end enterprise server rack in a modern, brightly lit data center with cooling systems and subtle blue LED indicators, sleek professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7eTVWrK-M5XDyVjh0C4CV-cO6936e7i4Gl57P_oqyhLgVVchsYsNwR5BkF_hin2pDjMIm1iOZvXnSmVA2BZ3PZQdfafRrv6s9DwcoJ-lxXkECJDGytQT-aArHvwnj2570ONrIJ75MaDxd_hZEHY-CfzVa6laQXjZRVxzswCCKi78MFsMsACAGB2mHjlfWMlMY0AqZUmkaeHlRg8QcTE3amNVeNXZFQqAn-AtSiUz3hp6ZFF2vGG-UOEYzDnkvCytLqQlZgo7XhV8">
+</div>
+<div>
+<p class="font-semibold text-primary">Main Server Rack A-01</p>
+<p class="text-[12px] text-on-surface-variant">ID: ENT-98234</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">Oct 12, 2023</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a male technical specialist in his 40s, wearing a subtle uniform, neutral expression, clean industrial background with warm lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3QYgm6LVsXjqwz1v97JAoF_1xC-94WSMqvAjW6aOb57owQxg1sjoZ22AuRC4owSV353G9pXZDT8beySP9HrCPyqUpyWyCf7AWlWEGnYLLlwFg41ErMP0G_p6DZGO5Ey5UWVIMxtkHMybriSggJLogq_w_5pltjZzTqWGs6wF399rHGj8DUzIi2b3QGd2QONQfA2YBVCZFgf9GZnhlnv-ComGTrA_EQnE6F6cS-fIedrs0dcAeZFBYa1IrVPrrJIzxqoqBrJepbyE">
+</div>
+<span class="text-label-md">Marcus Thorne</span>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-block px-3 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-bold">High</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-label-md font-medium text-on-surface-variant">In Progress</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="opacity-0 group-hover:opacity-100 p-2 hover:bg-surface-container rounded-lg transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A professional high-grade office coffee station, luxury brushed metal espresso machine in a modern coworking kitchen, bright natural light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0qWDyEeclRUrCfRdaqHiiEJNu_GiPa0bJP5RSJGnaXXNJWW302iHNPSR7kuJWahQ0bT0vwQoWWG3Wbao_7EPeCBXWZlvpXOerkPsVQFMKRNvBxGcfWXy97ENjxHNR-uFje8aT1DSLFa_6wJP4mVRea6o00r-qYIvl9gtbv_LlpqjnZvfyFPsgrYQJKIdK5Z631D7BwJGfjZC3pLtVjhPknxI8MsCNLQrgAbFwN29X44RUtfDs2djRBf6-a1DrC97LHgguWp8g_ps">
+</div>
+<div>
+<p class="font-semibold text-primary">Café Lounge System</p>
+<p class="text-[12px] text-on-surface-variant">ID: BRK-11029</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">Oct 14, 2023</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a female maintenance expert with a professional and friendly look, industrial-chic setting, clean lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnqcW4EvqiF8H-Nsm9OaV1HoahsLeiS4NCsrRlUXn_vHW-EnvZE9LgHcL3iDqEnKAvzgUO_0uJPj1xWApZ04nk8IOidHdHnl3b4R-I3rtQbn65YiHz2ZUmH4rDZKH-cH5Zc7OmZUdiDRYegsFcoM-DjzjFBnBka_nC5sUgwGSmPZ1V7n4mf8QrAGi4tOjsZ5wFeIvGtP2zSFMop6M3x8FTMEvgq-ZGz2mhO289d3E4--LmsZXN2VJ_uJU-Es2RgldnnifxpK-o6Ww">
+</div>
+<span class="text-label-md">Sarah Jenkins</span>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-block px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-bold">Low</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="text-label-md font-medium text-on-surface-variant">Scheduled</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="opacity-0 group-hover:opacity-100 p-2 hover:bg-surface-container rounded-lg transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Close-up of a high-tech robotic assembly arm in a clean manufacturing facility, soft bokeh background, silver and sage green color scheme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRJA89XIVeCtW_NK5n2f5e9p4QNo7KBbKbAQdPFI7KC61rWlMpV7De64s6GMWJDNF4sHBzNpMdnLV2XOfIsBpPndGkZdKszIAAW3rv3uWoSVcnoL_4Qj_o3LJD1duLiheo_Bl-tS-Y5Hu-htUPG9Qlg-qClMPNFo6WS3qPXxx35hQOmpzIjFkh17OuPEY3CW1mKomLXgq2Y8_2LPJ940ylirc4Jo0ePKusRgXsPFdYx31SylO67a0Zy1IMrGuZy_kIW5iWGAjTdr4">
+</div>
+<div>
+<p class="font-semibold text-primary">Unit 4 Arm Actuator</p>
+<p class="text-[12px] text-on-surface-variant">ID: MFG-00442</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">Oct 15, 2023</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full overflow-hidden">
+<span class="w-full h-full bg-surface-container flex items-center justify-center text-[10px] text-on-surface-variant">UN</span>
+</div>
+<span class="text-label-md text-on-surface-variant opacity-50 italic">Unassigned</span>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-block px-3 py-1 rounded-full bg-[#fdf2e9] text-[#9a3412] text-label-sm font-bold">Medium</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-label-md font-medium text-on-surface-variant">Awaiting Parts</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="opacity-0 group-hover:opacity-100 p-2 hover:bg-surface-container rounded-lg transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- 4. Maintenance History (Timeline) -->
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline-md text-headline-md">Maintenance History</h4>
+<span class="text-label-md text-on-surface-variant">Last 3 Months</span>
+</div>
+<div class="space-y-8 pl-4">
+<div class="relative maintenance-timeline-item">
+<div class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-primary ring-4 ring-white z-10"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="font-semibold text-primary">Quarterly Calibration</p>
+<p class="text-body-md text-on-surface-variant mt-1">Full system diagnostic and sensor alignment completed for Server Rack A-01.</p>
+<p class="text-[11px] font-bold text-on-surface-variant/60 mt-2 flex items-center gap-1 uppercase tracking-widest">
+<span class="material-symbols-outlined text-[14px]">person</span> Marcus Thorne
+                                            </p>
+</div>
+<span class="text-label-sm text-on-surface-variant opacity-60">Sep 24, 2023</span>
+</div>
+</div>
+<div class="relative maintenance-timeline-item">
+<div class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-primary ring-4 ring-white z-10"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="font-semibold text-primary">Cooling Fan Replacement</p>
+<p class="text-body-md text-on-surface-variant mt-1">Replaced faulty intake fan on secondary power unit. Resolved overheating alert.</p>
+<p class="text-[11px] font-bold text-on-surface-variant/60 mt-2 flex items-center gap-1 uppercase tracking-widest">
+<span class="material-symbols-outlined text-[14px]">person</span> David Wu
+                                            </p>
+</div>
+<span class="text-label-sm text-on-surface-variant opacity-60">Aug 12, 2023</span>
+</div>
+</div>
+<div class="relative maintenance-timeline-item">
+<div class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-primary ring-4 ring-white z-10"></div>
+<div class="flex justify-between items-start">
+<div>
+<p class="font-semibold text-primary">Emergency Capacitor Swap</p>
+<p class="text-body-md text-on-surface-variant mt-1">Unscheduled repair following power surge incident. System stability verified.</p>
+<p class="text-[11px] font-bold text-on-surface-variant/60 mt-2 flex items-center gap-1 uppercase tracking-widest">
+<span class="material-symbols-outlined text-[14px]">person</span> Marcus Thorne
+                                            </p>
+</div>
+<span class="text-label-sm text-on-surface-variant opacity-60">Jul 05, 2023</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Raise Request Form -->
+<div class="space-y-gutter">
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-[0px_10px_30px_rgba(0,0,0,0.06)] sticky top-gutter">
+<div class="mb-8">
+<h4 class="font-headline-md text-headline-md">Raise New Request</h4>
+<p class="text-label-md text-on-surface-variant mt-1">Report asset issues to the technical team.</p>
+</div>
+<form class="space-y-6">
+<div>
+<label class="block text-label-sm font-bold text-on-surface-variant uppercase tracking-widest mb-2">Select Asset</label>
+<div class="relative">
+<select class="w-full h-[48px] bg-white border border-outline-variant rounded-lg px-4 appearance-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all text-body-md">
+<option>Main Server Rack A-01</option>
+<option>Café Lounge System</option>
+<option>Unit 4 Arm Actuator</option>
+<option>Conference Hub - Room 3</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block text-label-sm font-bold text-on-surface-variant uppercase tracking-widest mb-2">Issue Description</label>
+<textarea class="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all text-body-md" placeholder="Describe the problem in detail..." rows="4"></textarea>
+</div>
+<div>
+<label class="block text-label-sm font-bold text-on-surface-variant uppercase tracking-widest mb-2">Priority Level</label>
+<div class="grid grid-cols-3 gap-2">
+<label class="cursor-pointer">
+<input class="sr-only peer" name="priority" type="radio">
+<div class="flex flex-col items-center justify-center py-3 border border-outline-variant rounded-lg peer-checked:bg-secondary-container peer-checked:border-on-secondary-container transition-all">
+<span class="text-label-sm">Low</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input checked="" class="sr-only peer" name="priority" type="radio">
+<div class="flex flex-col items-center justify-center py-3 border border-outline-variant rounded-lg peer-checked:bg-[#fdf2e9] peer-checked:border-[#9a3412] transition-all">
+<span class="text-label-sm">Med</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="sr-only peer" name="priority" type="radio">
+<div class="flex flex-col items-center justify-center py-3 border border-outline-variant rounded-lg peer-checked:bg-error-container peer-checked:border-error transition-all">
+<span class="text-label-sm">High</span>
+</div>
+</label>
+</div>
+</div>
+<button class="w-full bg-primary text-white h-[56px] rounded-lg font-bold shadow-[0px_4px_12px_rgba(89,97,83,0.3)] hover:translate-y-[-2px] transition-all active:scale-95 flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined">send</span>
+                                    Submit Request
+                                </button>
+</form>
+<div class="mt-8 p-4 bg-surface-container-low rounded-lg border border-outline-variant/30">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<div>
+<p class="text-label-sm font-bold text-primary">SLA Policy</p>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-relaxed">High priority requests are typically acknowledged within 15 minutes by the on-call engineer.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual Micro-Interactions Script -->
+<script>
+        // Simple hover effect for table rows to show actions
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                const btn = row.querySelector('button');
+                if (btn) btn.style.opacity = '1';
+            });
+            row.addEventListener('mouseleave', () => {
+                const btn = row.querySelector('button');
+                if (btn) btn.style.opacity = '0';
+            });
+        });
+
+        // Toggle focus on input fields
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('shadow-md');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('shadow-md');
+            });
+        });
+    </script>
+
+
+
+</body></html>

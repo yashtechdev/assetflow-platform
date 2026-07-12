@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reports &amp; Analytics | AssetFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcf9f6; /* Surface background from config */
+            margin: 0;
+            color: #1c1c1a;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        .chart-container {
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        .chart-container:hover {
+            transform: translateY(-2px);
+        }
+        /* Custom Heatmap Grid */
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+        .heatmap-cell {
+            aspect-ratio: 1;
+            border-radius: 4px;
+            transition: opacity 0.2s;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f3f0ee",
+                        "secondary-fixed": "#dce2f3",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#b5bbc3",
+                        "surface-bright": "#fcf9f6",
+                        "on-primary-container": "#454d3f",
+                        "on-surface": "#1c1c1a",
+                        "inverse-primary": "#c1c9b8",
+                        "primary-fixed": "#dde5d3",
+                        "on-tertiary-fixed-variant": "#41474e",
+                        "on-secondary": "#ffffff",
+                        "surface": "#fcf9f6",
+                        "surface-variant": "#e5e2df",
+                        "on-surface-variant": "#454841",
+                        "surface-container-low": "#f6f3f0",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1c1c1a",
+                        "primary-fixed-dim": "#c1c9b8",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#dce2f3",
+                        "surface-container": "#f0edeb",
+                        "primary-container": "#b5bdac",
+                        "primary": "#596153",
+                        "outline": "#757871",
+                        "outline-variant": "#c5c7bf"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "80px",
+                        "md": "24px",
+                        "gutter": "24px",
+                        "lg": "48px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface">
+<!-- SideNavBar Anchor -->
+<aside class="fixed left-0 top-0 h-full z-50 flex flex-col py-6 w-72 bg-surface-container-lowest border-r border-outline-variant hidden md:flex">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md text-primary leading-none">AssetFlow</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mt-1">Enterprise Resource Planning</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+<!-- Navigation Items Mapping -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-on-surface-variant hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-on-surface-variant hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined">domain</span>
+<span class="font-label-md text-label-md">Departments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-on-surface-variant hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined">category</span>
+<span class="font-label-md text-label-md">Asset Categories</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-on-surface-variant hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Assets</span>
+</a>
+<div class="h-px bg-outline-variant my-4 mx-4"></div>
+<!-- Active Item: Reports & Analytics -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-primary font-semibold border-r-4 border-primary bg-surface-container-high" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-md text-label-md">Reports &amp; Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-on-surface-variant hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full py-4 bg-primary-container text-on-primary-container font-bold rounded-xl shadow-lg flex items-center justify-center gap-2 active:scale-95 duration-150 transition-all">
+<span class="material-symbols-outlined">add</span>
+                New Asset
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-72 min-h-screen flex flex-col">
+<!-- TopNavBar Anchor -->
+<header class="h-16 w-full flex justify-between items-center px-gutter bg-surface-bright shadow-sm sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<div class="md:hidden">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+</div>
+<div class="hidden sm:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant w-96">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-on-surface-variant" placeholder="Search analytics..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-4 py-2 bg-white border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">picture_as_pdf</span>
+                        Export PDF
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-white border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">table_view</span>
+                        Export Excel
+                    </button>
+</div>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">help</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="material-symbols-outlined cursor-pointer text-primary" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Analytics Dashboard Content -->
+<div class="p-8 max-w-[1440px] mx-auto w-full space-y-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Reports &amp; Analytics</h2>
+<p class="text-body-md text-on-surface-variant mt-1">Real-time performance metrics and asset utilization across all departments.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="bg-white border border-outline-variant rounded-lg px-4 py-2 flex items-center gap-2 cursor-pointer">
+<span class="material-symbols-outlined text-sm text-primary">calendar_today</span>
+<span class="text-label-md font-label-md">Last 12 Months</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Row 1: Donut and Horizontal Bar -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Asset Utilization Donut -->
+<div class="lg:col-span-5 bg-white p-8 rounded-2xl border border-outline-variant shadow-sm transition-all hover:shadow-md">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Asset Utilization</h3>
+<p class="text-label-md text-on-surface-variant">Current operational status</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">info</span>
+</div>
+<div class="flex flex-col items-center justify-center py-4">
+<div class="relative w-48 h-48 flex items-center justify-center">
+<!-- Simple CSS SVG Donut -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#f0edeb" stroke-width="3"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#596153" stroke-dasharray="72 28" stroke-linecap="round" stroke-width="3"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#b5bdac" stroke-dasharray="15 85" stroke-dashoffset="-72" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-lg font-headline-lg">72%</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Active</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-6 mt-10 w-full">
+<div class="text-center">
+<div class="flex items-center justify-center gap-1.5 mb-1">
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+<span class="text-label-md font-label-md">In Use</span>
+</div>
+<span class="text-headline-md font-headline-md">1,240</span>
+</div>
+<div class="text-center">
+<div class="flex items-center justify-center gap-1.5 mb-1">
+<div class="w-2.5 h-2.5 rounded-full bg-primary-container"></div>
+<span class="text-label-md font-label-md">Available</span>
+</div>
+<span class="text-headline-md font-headline-md">482</span>
+</div>
+<div class="text-center">
+<div class="flex items-center justify-center gap-1.5 mb-1">
+<div class="w-2.5 h-2.5 rounded-full bg-error"></div>
+<span class="text-label-md font-label-md">Down</span>
+</div>
+<span class="text-headline-md font-headline-md">42</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Department-wise Allocation Bar Chart -->
+<div class="lg:col-span-7 bg-white p-8 rounded-2xl border border-outline-variant shadow-sm transition-all hover:shadow-md">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Department-wise Allocation</h3>
+<p class="text-label-md text-on-surface-variant">Asset distribution by business unit</p>
+</div>
+<button class="text-primary font-bold text-label-md hover:underline">View Detail</button>
+</div>
+<div class="space-y-6 pt-2">
+<!-- Bar Item -->
+<div>
+<div class="flex justify-between text-label-md font-label-md mb-2">
+<span>Engineering</span>
+<span>450 Assets</span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<!-- Bar Item -->
+<div>
+<div class="flex justify-between text-label-md font-label-md mb-2">
+<span>Design &amp; Creative</span>
+<span>210 Assets</span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<!-- Bar Item -->
+<div>
+<div class="flex justify-between text-label-md font-label-md mb-2">
+<span>Marketing</span>
+<span>180 Assets</span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 38%"></div>
+</div>
+</div>
+<!-- Bar Item -->
+<div>
+<div class="flex justify-between text-label-md font-label-md mb-2">
+<span>Human Resources</span>
+<span>95 Assets</span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 20%"></div>
+</div>
+</div>
+<!-- Bar Item -->
+<div>
+<div class="flex justify-between text-label-md font-label-md mb-2">
+<span>Sales &amp; Ops</span>
+<span>310 Assets</span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 65%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 2: Line Chart and Heatmap -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Maintenance Trends Line Chart -->
+<div class="lg:col-span-8 bg-white p-8 rounded-2xl border border-outline-variant shadow-sm transition-all hover:shadow-md">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Maintenance Trends</h3>
+<p class="text-label-md text-on-surface-variant">Request frequency (12 Months)</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-1 bg-primary rounded-full"></div>
+<span class="text-xs font-medium text-on-surface-variant">Preventive</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-1 bg-error opacity-40 rounded-full"></div>
+<span class="text-xs font-medium text-on-surface-variant">Reactive</span>
+</div>
+</div>
+</div>
+<div class="h-64 relative">
+<!-- Abstract Line Chart Visualization -->
+<svg class="w-full h-full overflow-visible" viewbox="0 0 800 200">
+<!-- Grid Lines -->
+<path d="M0 50 L800 50 M0 100 L800 100 M0 150 L800 150" stroke="#f0edeb" stroke-width="1"></path>
+<!-- Line 1: Main Trend -->
+<path d="M0 160 Q 50 140, 100 150 T 200 80 T 300 110 T 400 60 T 500 90 T 600 40 T 700 80 T 800 50" fill="none" stroke="#596153" stroke-width="3"></path>
+<!-- Area fill -->
+<path d="M0 160 Q 50 140, 100 150 T 200 80 T 300 110 T 400 60 T 500 90 T 600 40 T 700 80 T 800 50 V 200 H 0 Z" fill="url(#gradient-primary)" opacity="0.1"></path>
+<!-- Definitions -->
+<defs>
+<lineargradient id="gradient-primary" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#596153;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#596153;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="flex justify-between mt-4 text-[10px] text-on-surface-variant font-bold px-2">
+<span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span><span>JUL</span><span>AUG</span><span>SEP</span><span>OCT</span><span>NOV</span><span>DEC</span>
+</div>
+</div>
+</div>
+<!-- Resource Booking Heatmap -->
+<div class="lg:col-span-4 bg-white p-8 rounded-2xl border border-outline-variant shadow-sm transition-all hover:shadow-md">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Resource Activity</h3>
+<p class="text-label-md text-on-surface-variant">Weekly Booking Density</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="heatmap-grid">
+<!-- Day labels -->
+<div class="text-[10px] font-bold text-on-surface-variant text-center">M</div>
+<div class="text-[10px] font-bold text-on-surface-variant text-center">T</div>
+<div class="text-[10px] font-bold text-on-surface-variant text-center">W</div>
+<div class="text-[10px] font-bold text-on-surface-variant text-center">T</div>
+<div class="text-[10px] font-bold text-on-surface-variant text-center">F</div>
+<div class="text-[10px] font-bold text-on-surface-variant text-center">S</div>
+<div class="text-[10px] font-bold text-on-surface-variant text-center">S</div>
+<!-- Dummy Heatmap cells (28 cells) -->
+<div class="heatmap-cell bg-primary opacity-20"></div>
+<div class="heatmap-cell bg-primary opacity-40"></div>
+<div class="heatmap-cell bg-primary opacity-60"></div>
+<div class="heatmap-cell bg-primary opacity-100"></div>
+<div class="heatmap-cell bg-primary opacity-80"></div>
+<div class="heatmap-cell bg-primary opacity-10"></div>
+<div class="heatmap-cell bg-primary opacity-5"></div>
+<div class="heatmap-cell bg-primary opacity-30"></div>
+<div class="heatmap-cell bg-primary opacity-100"></div>
+<div class="heatmap-cell bg-primary opacity-90"></div>
+<div class="heatmap-cell bg-primary opacity-50"></div>
+<div class="heatmap-cell bg-primary opacity-70"></div>
+<div class="heatmap-cell bg-primary opacity-15"></div>
+<div class="heatmap-cell bg-primary opacity-5"></div>
+<div class="heatmap-cell bg-primary opacity-40"></div>
+<div class="heatmap-cell bg-primary opacity-60"></div>
+<div class="heatmap-cell bg-primary opacity-80"></div>
+<div class="heatmap-cell bg-primary opacity-95"></div>
+<div class="heatmap-cell bg-primary opacity-40"></div>
+<div class="heatmap-cell bg-primary opacity-10"></div>
+<div class="heatmap-cell bg-primary opacity-5"></div>
+<div class="heatmap-cell bg-primary opacity-60"></div>
+<div class="heatmap-cell bg-primary opacity-80"></div>
+<div class="heatmap-cell bg-primary opacity-100"></div>
+<div class="heatmap-cell bg-primary opacity-100"></div>
+<div class="heatmap-cell bg-primary opacity-50"></div>
+<div class="heatmap-cell bg-primary opacity-10"></div>
+<div class="heatmap-cell bg-primary opacity-10"></div>
+</div>
+<div class="flex items-center justify-between pt-4">
+<span class="text-xs text-on-surface-variant">Low Activity</span>
+<div class="flex gap-1">
+<div class="w-3 h-3 bg-primary opacity-10 rounded-sm"></div>
+<div class="w-3 h-3 bg-primary opacity-40 rounded-sm"></div>
+<div class="w-3 h-3 bg-primary opacity-70 rounded-sm"></div>
+<div class="w-3 h-3 bg-primary opacity-100 rounded-sm"></div>
+</div>
+<span class="text-xs text-on-surface-variant">Peak Peak</span>
+</div>
+<div class="bg-surface-container p-4 rounded-xl mt-4">
+<p class="text-label-md font-label-md">Peak Usage Window</p>
+<p class="text-headline-md font-headline-md text-primary mt-1">Tue – Thu, 10 AM</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 3: Data Tables -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-12">
+<!-- Most Used Assets -->
+<div class="bg-white rounded-2xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-8 py-6 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md">Most Used Assets</h3>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">filter_list</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant text-[10px] font-bold uppercase tracking-wider">
+<tr>
+<th class="px-8 py-4">Asset Name</th>
+<th class="px-6 py-4">Dept</th>
+<th class="px-6 py-4">Bookings</th>
+<th class="px-8 py-4 text-right">Utilization</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-secondary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-secondary">laptop_mac</span>
+</div>
+<span class="font-label-md">MacBook Pro M2 (14")</span>
+</div>
+</td>
+<td class="px-6 py-4 text-label-md">Eng</td>
+<td class="px-6 py-4 text-label-md">142</td>
+<td class="px-8 py-4 text-right">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold">98.2%</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-secondary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-secondary">camera</span>
+</div>
+<span class="font-label-md">Sony Alpha A7 IV</span>
+</div>
+</td>
+<td class="px-6 py-4 text-label-md">Mkt</td>
+<td class="px-6 py-4 text-label-md">98</td>
+<td class="px-8 py-4 text-right">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold">92.4%</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-secondary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-secondary">meeting_room</span>
+</div>
+<span class="font-label-md">Conf Room C - Alpha</span>
+</div>
+</td>
+<td class="px-6 py-4 text-label-md">Shared</td>
+<td class="px-6 py-4 text-label-md">87</td>
+<td class="px-8 py-4 text-right">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold">88.9%</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Idle Assets -->
+<div class="bg-white rounded-2xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-8 py-6 border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-3">
+<h3 class="font-headline-md text-headline-md">Idle Assets</h3>
+<span class="px-2 py-0.5 bg-error-container text-on-error-container text-[10px] font-bold rounded">+30 Days</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">more_vert</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant text-[10px] font-bold uppercase tracking-wider">
+<tr>
+<th class="px-8 py-4">Asset Name</th>
+<th class="px-6 py-4">Storage Location</th>
+<th class="px-6 py-4">Idle Time</th>
+<th class="px-8 py-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-tertiary-container/20 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-tertiary">monitor</span>
+</div>
+<span class="font-label-md">Dell 27" 4K Monitor</span>
+</div>
+</td>
+<td class="px-6 py-4 text-label-md">WH-East (B12)</td>
+<td class="px-6 py-4 text-label-md">42 Days</td>
+<td class="px-8 py-4 text-right">
+<button class="text-primary hover:underline font-bold text-xs">Reallocate</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-tertiary-container/20 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-tertiary">print</span>
+</div>
+<span class="font-label-md">HP Laserjet 600</span>
+</div>
+</td>
+<td class="px-6 py-4 text-label-md">Floor 4 - Main</td>
+<td class="px-6 py-4 text-label-md">35 Days</td>
+<td class="px-8 py-4 text-right">
+<button class="text-primary hover:underline font-bold text-xs">Reallocate</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-tertiary-container/20 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-tertiary">tablet_mac</span>
+</div>
+<span class="font-label-md">iPad Air (5th Gen)</span>
+</div>
+</td>
+<td class="px-6 py-4 text-label-md">HQ - Vault</td>
+<td class="px-6 py-4 text-label-md">31 Days</td>
+<td class="px-8 py-4 text-right">
+<button class="text-primary hover:underline font-bold text-xs">Reallocate</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for Mobile Experience (Optional as per UX Guidelines) -->
+<button class="fixed bottom-6 right-6 md:hidden w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined">analytics</span>
+</button>
+<script>
+        // Micro-interactions for chart highlights
+        document.querySelectorAll('.heatmap-cell').forEach(cell => {
+            cell.addEventListener('mouseenter', () => {
+                cell.classList.add('ring-2', 'ring-primary', 'ring-offset-2');
+            });
+            cell.addEventListener('mouseleave', () => {
+                cell.classList.remove('ring-2', 'ring-primary', 'ring-offset-2');
+            });
+        });
+    </script>
+</body></html>
