@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AssetFlow - Sign Up</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#404754",
+                        "surface-variant": "#e5e2df",
+                        "on-primary-fixed-variant": "#41493c",
+                        "outline-variant": "#c5c7bf",
+                        "on-primary-container": "#454d3f",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#31302f",
+                        "tertiary-fixed-dim": "#c1c7cf",
+                        "surface-bright": "#fcf9f6",
+                        "on-primary-fixed": "#171e13",
+                        "secondary-fixed": "#dce2f3",
+                        "primary": "#596153",
+                        "on-background": "#1c1c1a",
+                        "tertiary-container": "#b5bbc3",
+                        "primary-fixed-dim": "#c1c9b8",
+                        "inverse-primary": "#c1c9b8",
+                        "tertiary": "#595f66",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f3f0ee",
+                        "secondary": "#585f6c",
+                        "on-surface-variant": "#454841",
+                        "primary-container": "#b5bdac",
+                        "on-tertiary-fixed": "#161c22",
+                        "outline": "#757871",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface": "#fcf9f6",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#dde3eb",
+                        "surface-dim": "#dcd9d7",
+                        "surface-container-high": "#eae8e5",
+                        "primary-fixed": "#dde5d3",
+                        "on-secondary-fixed": "#151c27",
+                        "secondary-container": "#dce2f3",
+                        "background": "#fcf9f6",
+                        "surface-tint": "#596153",
+                        "secondary-fixed-dim": "#c0c7d6",
+                        "on-tertiary-container": "#454b52",
+                        "surface-container-highest": "#e5e2df",
+                        "on-tertiary-fixed-variant": "#41474e",
+                        "on-surface": "#1c1c1a",
+                        "on-secondary-container": "#5e6572",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f6f3f0",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#f0edeb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "2xl": "1rem"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "lg": "48px",
+                        "container-max": "1440px",
+                        "xl": "80px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {
+                            "lineHeight": "16px",
+                            "fontWeight": "600"
+                        }],
+                        "display-lg": ["48px", {
+                            "lineHeight": "56px",
+                            "letterSpacing": "-0.02em",
+                            "fontWeight": "700"
+                        }],
+                        "headline-lg-mobile": ["24px", {
+                            "lineHeight": "32px",
+                            "fontWeight": "600"
+                        }],
+                        "body-lg": ["18px", {
+                            "lineHeight": "28px",
+                            "fontWeight": "400"
+                        }],
+                        "headline-md": ["24px", {
+                            "lineHeight": "32px",
+                            "fontWeight": "600"
+                        }],
+                        "headline-lg": ["32px", {
+                            "lineHeight": "40px",
+                            "letterSpacing": "-0.01em",
+                            "fontWeight": "600"
+                        }],
+                        "body-md": ["16px", {
+                            "lineHeight": "24px",
+                            "fontWeight": "400"
+                        }],
+                        "label-md": ["14px", {
+                            "lineHeight": "20px",
+                            "letterSpacing": "0.01em",
+                            "fontWeight": "500"
+                        }]
+                    },
+                    "boxShadow": {
+                        "card": "0 4px 20px rgba(0, 0, 0, 0.04)",
+                        "btn": "0px 4px 12px rgba(181, 189, 172, 0.3)"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FCF8F0;
+        }
+        /* Cream base as requested */
+        
+        .input-field {
+            height: 48px;
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .input-field:focus {
+            border: 2px solid #B5BDAC;
+            box-shadow: 0 0 0 4px rgba(181, 189, 172, 0.1);
+            outline: none;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex text-on-surface font-body-md bg-background antialiased selection:bg-primary-container selection:text-on-primary-container">
+    <!-- Suppressed Shell Nav as this is a Transactional Sign-up Screen -->
+    <main class="w-full flex min-h-screen">
+        <!-- Left Side: Illustration (Hidden on Mobile) -->
+        <div class="hidden lg:flex w-1/2 relative bg-surface-container-low items-center justify-center p-xl overflow-hidden border-r border-outline-variant/30">
+            <!-- Decorative Background Elements for Depth -->
+            <div class="absolute inset-0 bg-gradient-to-br from-surface-bright/50 to-surface-container-high/50 pointer-events-none"></div>
+            <div class="relative z-10 w-full max-w-[600px] h-full flex flex-col justify-center items-center">
+                <!-- Illustration -->
+                <img alt="AssetFlow system architecture illustration showing connected devices, buildings, and cloud infrastructure in a clean isometric style." class="w-full h-auto object-contain max-h-[80vh] drop-shadow-xl" data-alt="A clean, minimalist isometric 3D illustration of an enterprise asset management system. It features stylized modern buildings, a sleek laptop showing data dashboards, a tablet scanning a barcode, a shipping box with a gear icon, and a cloud tag symbol. The elements are connected by thin, precise lines on a stark white background. The color palette is restricted to soft, desaturated sage greens, creams, and very light grays. High-key lighting, soft shadows, pristine corporate aesthetic, vector-style precision."
+                    src="https://lh3.googleusercontent.com/aida/AP1WRLt1ApNRC30321ItdaLsN-035XB29PnFa_VojpnkF-_ffMLjfaYcf2nkwz1vA80B8lgEG43y-b1uXN-40acnMpuL9eWFStAVKJiFY2pwDLzuISl-veRK_JsNf2GlSPIOYdme3vrFUiUgY8e4jGJTXJ-pRtA4UY_-pIrHpBB3pNRwtVT8PtuTczqp99TwiUog_bf7_6Ju5zDXsy805DT4MDEGiF5fBvGRKfUZudgwnu-4jMtTCeGgAD_2Hw"
+                />
+                <div class="mt-xl text-center glass-panel p-md rounded-2xl shadow-card inline-block max-w-md">
+                    <h2 class="font-headline-md text-headline-md text-primary mb-sm">Orchestrate Your Resources</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Streamline asset tracking, maintenance, and lifecycle management with precision.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Right Side: Sign Up Form -->
+        <div class="w-full lg:w-1/2 flex items-center justify-center p-md md:p-xl bg-background">
+            <div class="w-full max-w-[480px]">
+                <!-- Card Container -->
+                <div class="bg-surface-container-lowest rounded-2xl p-lg shadow-card border border-outline-variant/20 relative overflow-hidden">
+                    <!-- Header -->
+                    <div class="mb-xl text-center">
+                        <div class="flex items-center justify-center gap-sm mb-lg">
+                            <span class="material-symbols-outlined text-[32px] text-primary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+                            <span class="font-headline-lg text-headline-lg text-primary font-bold tracking-tight">AssetFlow</span>
+                        </div>
+                        <h1 class="font-headline-md text-headline-md text-on-surface mb-xs">Create your account</h1>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Join AssetFlow to start managing your organization's resources.</p>
+                    </div>
+                    <!-- Form -->
+                    <form action="#" class="space-y-md" method="POST">
+                        <!-- Full Name -->
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface-variant mb-xs" for="name">Full Name</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none">
+                                    <span class="material-symbols-outlined text-outline text-[20px]">person</span>
+                                </div>
+                                <input class="input-field block w-full pl-xl rounded-lg text-on-surface font-body-md placeholder:text-outline-variant" id="name" name="name" placeholder="Jane Doe" required="" type="text" />
+                            </div>
+                        </div>
+                        <!-- Email -->
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface-variant mb-xs" for="email">Email Address</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none">
+                                    <span class="material-symbols-outlined text-outline text-[20px]">mail</span>
+                                </div>
+                                <input class="input-field block w-full pl-xl rounded-lg text-on-surface font-body-md placeholder:text-outline-variant" id="email" name="email" placeholder="jane@company.com" required="" type="email" />
+                            </div>
+                        </div>
+                        <!-- Department -->
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface-variant mb-xs" for="department">Department</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none">
+                                    <span class="material-symbols-outlined text-outline text-[20px]">domain</span>
+                                </div>
+                                <select class="input-field block w-full pl-xl rounded-lg text-on-surface font-body-md appearance-none cursor-pointer" id="department" name="department">
+<option class="text-outline-variant" disabled="" selected="" value="">Select department...</option>
+<option value="it">IT &amp; Infrastructure</option>
+<option value="facilities">Facilities Management</option>
+<option value="operations">Operations</option>
+<option value="finance">Finance</option>
+</select>
+                                <div class="absolute inset-y-0 right-0 pr-sm flex items-center pointer-events-none">
+                                    <span class="material-symbols-outlined text-outline text-[20px]">expand_more</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Password -->
+                        <div>
+                            <label class="block font-label-md text-label-md text-on-surface-variant mb-xs" for="password">Password</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none">
+                                    <span class="material-symbols-outlined text-outline text-[20px]">lock</span>
+                                </div>
+                                <input class="input-field block w-full pl-xl rounded-lg text-on-surface font-body-md placeholder:text-outline-variant" id="password" name="password" placeholder="••••••••" required="" type="password" />
+                            </div>
+                            <p class="mt-xs text-[12px] text-on-surface-variant opacity-70">Must be at least 8 characters.</p>
+                        </div>
+                        <!-- Submit Button -->
+                        <div class="pt-sm">
+                            <button class="w-full flex justify-center items-center h-[48px] md:h-[56px] rounded-lg bg-primary-container text-on-primary hover:bg-primary transition-colors duration-200 font-label-md text-[16px] font-semibold shadow-btn focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-container"
+                                type="submit">
+                                Create Account
+                            </button>
+                        </div>
+                    </form>
+                    <!-- Footer Link -->
+                    <div class="mt-lg text-center">
+                        <p class="font-body-md text-body-md text-on-surface-variant">
+                            Already have an account?
+                            <a class="font-label-md text-label-md text-primary hover:text-primary-fixed-dim transition-colors font-semibold underline underline-offset-4" href="#">Sign In</a>
+                        </p>
+                    </div>
+                </div>
+                <!-- Bottom spacing for mobile -->
+                <div class="h-xl md:h-0"></div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
