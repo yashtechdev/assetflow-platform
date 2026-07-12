@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Returns &amp; Inventory Tracking - Asset Intelligence</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#1c1c1a",
+                        "on-secondary-container": "#556476",
+                        "surface": "#fcf9f6",
+                        "surface-variant": "#e5e2df",
+                        "tertiary-fixed-dim": "#d8c0c9",
+                        "surface-dim": "#dcd9d7",
+                        "tertiary-fixed": "#f5dce4",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#c1c9b8",
+                        "secondary": "#516072",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#fcf9f6",
+                        "on-background": "#1c1c1a",
+                        "primary": "#596153",
+                        "on-primary-fixed": "#171e13",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#31302f",
+                        "on-surface-variant": "#454841",
+                        "outline": "#757871",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#b5bdac",
+                        "surface-container-low": "#f6f3f0",
+                        "on-primary-fixed-variant": "#41493c",
+                        "on-primary-container": "#454d3f",
+                        "surface-container-high": "#eae8e5",
+                        "secondary-fixed": "#d4e4f9",
+                        "primary-fixed": "#dde5d3",
+                        "primary-fixed-dim": "#c1c9b8",
+                        "surface-tint": "#596153",
+                        "secondary-fixed-dim": "#b8c8dd",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fcf9f6",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#d2e1f6",
+                        "on-secondary-fixed-variant": "#394859",
+                        "on-tertiary-fixed-variant": "#534249",
+                        "tertiary-container": "#cbb4bc",
+                        "on-tertiary-fixed": "#25181e",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f3f0ee",
+                        "tertiary": "#6c5961",
+                        "outline-variant": "#c5c7bf",
+                        "surface-container": "#f0edeb",
+                        "on-tertiary-container": "#56454c",
+                        "on-secondary-fixed": "#0d1d2c",
+                        "surface-container-highest": "#e5e2df"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding-desktop": "32px",
+                        "unit": "4px",
+                        "sidebar-width": "280px",
+                        "gutter": "24px",
+                        "container-padding-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", {
+                            "lineHeight": "28px",
+                            "fontWeight": "600"
+                        }],
+                        "body-md": ["14px", {
+                            "lineHeight": "20px",
+                            "fontWeight": "400"
+                        }],
+                        "headline-lg": ["32px", {
+                            "lineHeight": "40px",
+                            "letterSpacing": "-0.01em",
+                            "fontWeight": "600"
+                        }],
+                        "headline-lg-mobile": ["28px", {
+                            "lineHeight": "36px",
+                            "fontWeight": "600"
+                        }],
+                        "display-lg": ["48px", {
+                            "lineHeight": "56px",
+                            "letterSpacing": "-0.02em",
+                            "fontWeight": "700"
+                        }],
+                        "body-lg": ["16px", {
+                            "lineHeight": "24px",
+                            "fontWeight": "400"
+                        }],
+                        "label-md": ["12px", {
+                            "lineHeight": "16px",
+                            "letterSpacing": "0.05em",
+                            "fontWeight": "600"
+                        }],
+                        "headline-md": ["24px", {
+                            "lineHeight": "32px",
+                            "fontWeight": "600"
+                        }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 226, 223, 0.5);
+            box-shadow: 0 4px 20px -2px rgba(45, 52, 54, 0.05);
+        }
+        
+        .table-row-hover:hover {
+            background-color: #fcf9f6;
+        }
+        
+        .input-glow:focus-within {
+            border-color: #B5BDAC;
+            box-shadow: 0 0 0 2px rgba(181, 189, 172, 0.2);
+        }
+        /* Custom scrollbar for subtle appearance */
+        
+         ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: #dcd9d7;
+            border-radius: 4px;
+        }
+        
+         ::-webkit-scrollbar-thumb:hover {
+            background: #c5c7bf;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface h-full flex overflow-hidden font-body-md">
+    <!-- SideNavBar (Shared Component) -->
+    <aside class="hidden md:flex fixed left-0 top-0 h-full flex-col p-4 z-40 w-sidebar-width bg-surface-container border-r border-outline-variant">
+        <div class="flex items-center gap-3 mb-8 px-2">
+            <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+                <span class="material-symbols-outlined" data-icon="domain" data-weight="fill" style="font-variation-settings: 'FILL' 1;">domain</span>
+            </div>
+            <div>
+                <h1 class="font-title-lg text-title-lg text-primary">Asset Intelligence</h1>
+                <p class="font-label-md text-label-md text-on-surface-variant">Enterprise Management</p>
+            </div>
+        </div>
+        <button class="w-full bg-primary text-on-primary py-3 px-4 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 mb-6 hover:bg-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+            Register Asset
+        </button>
+        <nav class="flex-1 overflow-y-auto space-y-1">
+            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg group-hover:translate-x-1 duration-200 transition-all font-label-md text-label-md" href="#">
+                <span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg group-hover:translate-x-1 duration-200 transition-all font-label-md text-label-md" href="#">
+                <span class="material-symbols-outlined">inventory_2</span> Asset Registry
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg group-hover:translate-x-1 duration-200 transition-all font-label-md text-label-md" href="#">
+                <span class="material-symbols-outlined">assignment_ind</span> Allocation
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg group-hover:translate-x-1 duration-200 transition-all font-label-md text-label-md" href="#">
+                <span class="material-symbols-outlined">swap_horiz</span> Transfers
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg group-hover:translate-x-1 duration-200 transition-all font-label-md text-label-md" href="#">
+                <span class="material-symbols-outlined">build</span> Maintenance
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary-container font-semibold rounded-lg group-hover:translate-x-1 duration-200 transition-all font-label-md text-label-md" href="#">
+                <span class="material-symbols-outlined">assignment_return</span> Returns
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg group-hover:translate-x-1 duration-200 transition-all font-label-md text-label-md" href="#">
+                <span class="material-symbols-outlined">warehouse</span> Inventory
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg group-hover:translate-x-1 duration-200 transition-all font-label-md text-label-md" href="#">
+                <span class="material-symbols-outlined">location_on</span> Tracking
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg group-hover:translate-x-1 duration-200 transition-all font-label-md text-label-md" href="#">
+                <span class="material-symbols-outlined">bar_chart</span> Reports
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg group-hover:translate-x-1 duration-200 transition-all font-label-md text-label-md" href="#">
+                <span class="material-symbols-outlined">history</span> Logs
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg group-hover:translate-x-1 duration-200 transition-all font-label-md text-label-md" href="#">
+                <span class="material-symbols-outlined">settings</span> Settings
+            </a>
+        </nav>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col min-w-0 overflow-hidden md:ml-[280px]">
+        <!-- TopNavBar (Shared Component) -->
+        <header class="sticky top-0 z-50 flex justify-between items-center w-full px-container-padding-desktop py-2 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden p-2 text-on-surface-variant rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+                <div class="font-headline-md text-headline-md font-bold text-primary">Natural Asset ERP</div>
+            </div>
+            <div class="flex-1 flex justify-center px-8 hidden lg:flex">
+                <div class="relative w-full max-w-md input-glow rounded-full bg-surface-container-low border border-outline-variant flex items-center px-4 py-2 transition-all">
+                    <span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+                    <input class="bg-transparent border-none outline-none w-full font-body-md text-body-md text-on-surface placeholder-on-surface-variant focus:ring-0 p-0" placeholder="Search assets, returns, tracking IDs..." type="text" />
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <nav class="hidden md:flex mr-4">
+                    <a class="px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md text-body-md rounded-md" href="#">Department</a>
+                </nav>
+                <button class="p-2 text-on-surface-variant rounded-full hover:bg-surface-container-high transition-colors cursor-pointer active:opacity-70">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+                <button class="p-2 text-on-surface-variant rounded-full hover:bg-surface-container-high transition-colors cursor-pointer active:opacity-70">
+<span class="material-symbols-outlined">apps</span>
+</button>
+                <div class="w-8 h-8 rounded-full bg-primary-container ml-2 overflow-hidden border border-outline-variant cursor-pointer">
+                    <img alt="User profile" class="w-full h-full object-cover" data-alt="A close up portrait of a professional corporate worker in a bright, modern office setting. Soft, natural lighting. The mood is calm and efficient, aligning with a high-end enterprise software aesthetic. Light mode, subtle background tones."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhMaAakD5jrLgSMyngF9xf9WVV5gYulKMscNQj_MsK_NetupQc07eDA-TFXrMzoKH-vYpCnY_bp4ji9WtBlaGCkCg6tBk-6t24ljRIDtBq2-x4-jO2WPUshMF61_6ckClcJCUx8fGtYjoZvURPr7grbRWwNWfmxgXzngzKnZqt5Ij3yHFk7jkYBO5LYvfH_tRRqUMsC_d-elGV4tMUfNUMEsNI9eLYGP_-PceCHp2QbOqSuGuRM8Pf_kjdh1ekSPUVz5CQF90LHxs"
+                    />
+                </div>
+            </div>
+        </header>
+        <!-- Page Content -->
+        <div class="flex-1 overflow-y-auto p-4 md:p-container-padding-desktop w-full max-w-[1600px] mx-auto">
+            <!-- Breadcrumbs & Header -->
+            <div class="mb-6">
+                <nav aria-label="Breadcrumb" class="flex text-on-surface-variant font-label-md text-label-md mb-2">
+                    <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                        <li class="inline-flex items-center">
+                            <a class="hover:text-primary transition-colors" href="#">Home</a>
+                        </li>
+                        <li>
+                            <div class="flex items-center">
+                                <span class="material-symbols-outlined text-[16px] mx-1">chevron_right</span>
+                                <a class="hover:text-primary transition-colors" href="#">Operations</a>
+                            </div>
+                        </li>
+                        <li aria-current="page">
+                            <div class="flex items-center">
+                                <span class="material-symbols-outlined text-[16px] mx-1">chevron_right</span>
+                                <span class="text-on-surface">Returns &amp; Tracking</span>
+                            </div>
+                        </li>
+                    </ol>
+                </nav>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Returns &amp; Inventory Tracking</h2>
+                    <div class="flex gap-3">
+                        <button class="flex items-center gap-2 px-4 py-2 border border-outline rounded-lg text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md bg-surface">
+<span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+                            Scan Item
+                        </button>
+                        <button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg hover:bg-on-primary-fixed transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">add_box</span>
+                            Log Return
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Bento Grid Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+                <!-- Pending Returns List (Left Column) -->
+                <div class="lg:col-span-8 space-y-6">
+                    <!-- Table Card -->
+                    <div class="glass-panel rounded-xl overflow-hidden flex flex-col h-full min-h-[400px]">
+                        <div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface/50">
+                            <h3 class="font-title-lg text-title-lg text-on-surface flex items-center gap-2">
+                                <span class="material-symbols-outlined text-secondary">pending_actions</span> Pending Verification
+                            </h3>
+                            <div class="flex items-center gap-2">
+                                <span class="font-label-md text-label-md text-on-surface-variant px-2 py-1 bg-surface-container rounded-md">12 Items</span>
+                                <button class="p-1 text-on-surface-variant hover:text-primary transition-colors rounded">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-surface-container-low font-label-md text-label-md text-on-surface-variant sticky top-0">
+                                    <tr>
+                                        <th class="px-6 py-3 font-semibold border-b border-outline-variant">Asset ID / Name</th>
+                                        <th class="px-6 py-3 font-semibold border-b border-outline-variant">Returnee</th>
+                                        <th class="px-6 py-3 font-semibold border-b border-outline-variant">Date Returned</th>
+                                        <th class="px-6 py-3 font-semibold border-b border-outline-variant">Status</th>
+                                        <th class="px-6 py-3 font-semibold border-b border-outline-variant text-right">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="font-body-md text-body-md text-on-surface divide-y divide-outline-variant">
+                                    <!-- Row 1 -->
+                                    <tr class="table-row-hover transition-colors group">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center">
+                                                    <span class="material-symbols-outlined text-secondary">laptop_mac</span>
+                                                </div>
+                                                <div>
+                                                    <div class="font-semibold">MacBook Pro 16"</div>
+                                                    <div class="font-label-md text-label-md text-on-surface-variant">AST-2023-089</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-2">
+                                                <div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center text-xs font-bold">SJ</div>
+                                                <span>Sarah Jenkins</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-on-surface-variant">Today, 09:41 AM</td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-tertiary-container/30 text-on-tertiary-container font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Awaiting Verify
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4 text-right">
+                                            <button class="px-3 py-1.5 bg-primary-container/50 hover:bg-primary-container text-on-primary-container rounded font-label-md text-label-md transition-colors border border-primary-container opacity-0 group-hover:opacity-100 focus:opacity-100">
+                                                Verify
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <!-- Row 2 -->
+                                    <tr class="table-row-hover transition-colors group">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center">
+                                                    <span class="material-symbols-outlined text-secondary">chair_alt</span>
+                                                </div>
+                                                <div>
+                                                    <div class="font-semibold">Ergonomic Chair X2</div>
+                                                    <div class="font-label-md text-label-md text-on-surface-variant">AST-2021-442</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-2">
+                                                <div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center text-xs font-bold">MR</div>
+                                                <span>Marcus Reed</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-on-surface-variant">Yesterday, 14:20</td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-error-container/50 text-on-error-container font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-error"></span> Reported Damaged
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4 text-right">
+                                            <button class="px-3 py-1.5 bg-primary-container/50 hover:bg-primary-container text-on-primary-container rounded font-label-md text-label-md transition-colors border border-primary-container opacity-0 group-hover:opacity-100 focus:opacity-100">
+                                                Verify
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <!-- Row 3 -->
+                                    <tr class="table-row-hover transition-colors group bg-surface-container-low/50">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center">
+                                                    <span class="material-symbols-outlined text-secondary">smartphone</span>
+                                                </div>
+                                                <div>
+                                                    <div class="font-semibold">iPhone 14 Pro</div>
+                                                    <div class="font-label-md text-label-md text-on-surface-variant">AST-2022-115</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-2">
+                                                <div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center text-xs font-bold">EL</div>
+                                                <span>Elena Lopez</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-on-surface-variant">Oct 12, 10:05 AM</td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-surface-variant text-on-surface-variant font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-outline"></span> In Transit
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4 text-right">
+                                            <button class="px-3 py-1.5 bg-surface text-on-surface-variant rounded font-label-md text-label-md transition-colors border border-outline-variant opacity-0 group-hover:opacity-100 focus:opacity-100 cursor-not-allowed">
+                                                Track
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right Column (Verification Form & Tracking) -->
+                <div class="lg:col-span-4 space-y-6">
+                    <!-- Verification Form Card (Simulating Active State) -->
+                    <div class="glass-panel rounded-xl overflow-hidden border-t-4 border-t-primary">
+                        <div class="px-5 py-4 border-b border-outline-variant bg-surface-container-low flex justify-between items-start">
+                            <div>
+                                <h3 class="font-title-lg text-title-lg text-on-surface">Verification Details</h3>
+                                <p class="font-label-md text-label-md text-on-surface-variant mt-1">AST-2023-089 (MacBook Pro 16")</p>
+                            </div>
+                            <button class="text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+                        </div>
+                        <div class="p-5 space-y-5">
+                            <!-- Condition Select -->
+                            <div class="space-y-2">
+                                <label class="font-label-md text-label-md text-on-surface-variant block">Asset Condition</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="condition" type="radio"/>
+<div class="text-center px-2 py-3 rounded-lg border border-outline-variant peer-checked:border-primary peer-checked:bg-primary-container/20 hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined block text-[24px] mb-1 peer-checked:text-primary">check_circle</span>
+<span class="font-label-md text-label-md">Good</span>
+</div>
+</label>
+                                    <label class="cursor-pointer">
+<input class="peer sr-only" name="condition" type="radio"/>
+<div class="text-center px-2 py-3 rounded-lg border border-outline-variant peer-checked:border-tertiary peer-checked:bg-tertiary-container/20 hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined block text-[24px] mb-1 peer-checked:text-tertiary">build</span>
+<span class="font-label-md text-label-md">Fair</span>
+</div>
+</label>
+                                    <label class="cursor-pointer">
+<input class="peer sr-only" name="condition" type="radio"/>
+<div class="text-center px-2 py-3 rounded-lg border border-outline-variant peer-checked:border-error peer-checked:bg-error-container/20 hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined block text-[24px] mb-1 peer-checked:text-error">warning</span>
+<span class="font-label-md text-label-md">Damaged</span>
+</div>
+</label>
+                                </div>
+                            </div>
+                            <!-- Damage Report (Conditional logic simulated by being visible) -->
+                            <div class="space-y-2">
+                                <label class="font-label-md text-label-md text-on-surface-variant flex justify-between">
+                                    Notes / Damage Report
+                                    <span class="text-xs font-normal">Optional</span>
+</label>
+                                <div class="input-glow rounded-lg border border-outline-variant bg-surface overflow-hidden transition-all">
+                                    <textarea class="w-full bg-transparent border-none outline-none p-3 font-body-md text-body-md resize-none placeholder-on-surface-variant/50 focus:ring-0" placeholder="Describe any scratches, dents, or functional issues..." rows="3"></textarea>
+                                </div>
+                            </div>
+                            <!-- Fine Calculation -->
+                            <div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg border border-outline-variant">
+                                <div class="flex items-center gap-2 text-on-surface-variant">
+                                    <span class="material-symbols-outlined text-[20px]">request_quote</span>
+                                    <span class="font-label-md text-label-md">Estimated Depreciation/Fine</span>
+                                </div>
+                                <span class="font-title-lg text-title-lg text-on-surface">$0.00</span>
+                            </div>
+                            <!-- Action Buttons -->
+                            <div class="pt-2 flex gap-3">
+                                <button class="flex-1 px-4 py-2 border border-outline rounded-lg text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md bg-surface text-center">
+                                    Flag for Review
+                                </button>
+                                <button class="flex-1 px-4 py-2 bg-primary text-on-primary rounded-lg hover:bg-on-primary-fixed transition-colors font-label-md text-label-md text-center flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+                                    Return to Stock
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Real-time Tracking Snippet -->
+                    <div class="glass-panel rounded-xl overflow-hidden p-5">
+                        <h3 class="font-title-lg text-title-lg text-on-surface mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-secondary">location_on</span> Live Tracking Hub
+                        </h3>
+                        <div class="h-32 bg-surface-container-low rounded-lg mb-4 border border-outline-variant relative overflow-hidden flex items-center justify-center">
+                            <!-- Placeholder for a map or active visualization -->
+                            <span class="font-label-md text-on-surface-variant absolute z-10 bg-surface/80 px-2 py-1 rounded backdrop-blur text-xs">Simulated Tracking Map</span>
+                            <div class="absolute inset-0 bg-cover bg-center opacity-50" data-alt="A stylized, minimalist digital map interface showing a logistics route. Soft sage green and slate grey tones on a light cream background. Precise, high-end enterprise aesthetic with glowing subtle nodes."
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAMFFkVs65-gO9-js7sllVvjao-dxhigL7YL6G6f0EO_8PuBMPri3qpC-NheWMgUFSuakVwk8sN50Bglz9NzaQzm1Vc7JP27oH-4KKJfmuvEv8bqpjsP5uL-5vNz3sTbqpcnW1-IY8vbznt4Ny_XQx3i2p6wwbfKImXP2Zj1yLq8G6AHJ9WFWC79Wyq-Ow_iQkorcrfxn5I9VyVnszuv-kxXGWfYC1X2fJ3eqmZHgu3hIymJwtHYemQz0zufXHh6vj_K_iOWf0hgEQ')"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent z-0"></div>
+                        </div>
+                        <div class="space-y-4">
+                            <!-- Timeline Item -->
+                            <div class="flex gap-4 relative">
+                                <div class="absolute left-[11px] top-6 bottom-[-24px] w-[2px] bg-outline-variant"></div>
+                                <div class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 z-10 border-2 border-surface">
+                                    <span class="material-symbols-outlined text-[14px]">local_shipping</span>
+                                </div>
+                                <div>
+                                    <p class="font-label-md text-label-md text-on-surface">Courier Picked Up (Batch #992)</p>
+                                    <p class="font-body-md text-[13px] text-on-surface-variant mt-0.5">San Francisco Office • 08:30 AM</p>
+                                </div>
+                            </div>
+                            <!-- Timeline Item -->
+                            <div class="flex gap-4 relative">
+                                <div class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0 z-10 border-2 border-surface">
+                                    <span class="material-symbols-outlined text-[14px]">package_2</span>
+                                </div>
+                                <div>
+                                    <p class="font-label-md text-label-md text-on-surface-variant">Prepared for Return</p>
+                                    <p class="font-body-md text-[13px] text-on-surface-variant mt-0.5">Remote Worker • Yesterday, 16:45</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
