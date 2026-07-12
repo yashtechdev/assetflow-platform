@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AssetCentral - Transfers Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#eae8e5",
+                    "on-primary-fixed-variant": "#41493c",
+                    "tertiary-fixed": "#f5dce4",
+                    "primary-fixed": "#dde5d3",
+                    "secondary-fixed": "#d9e6d5",
+                    "on-secondary-container": "#596658",
+                    "tertiary": "#6c5961",
+                    "surface-tint": "#596153",
+                    "primary-fixed-dim": "#c1c9b8",
+                    "secondary-fixed-dim": "#bdcab9",
+                    "on-background": "#1c1c1a",
+                    "surface-container-highest": "#e5e2df",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#1c1c1a",
+                    "on-primary-container": "#454d3f",
+                    "surface": "#fcf9f6",
+                    "inverse-primary": "#c1c9b8",
+                    "on-tertiary-container": "#56454c",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#f3f0ee",
+                    "surface-container-low": "#f6f3f0",
+                    "surface-variant": "#e5e2df",
+                    "outline-variant": "#c5c7bf",
+                    "surface-dim": "#dcd9d7",
+                    "outline": "#757871",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#f0edeb",
+                    "inverse-surface": "#31302f",
+                    "primary-container": "#b5bdac",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#d8c0c9",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "background": "#fcf9f6",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#d6e4d2",
+                    "on-secondary-fixed": "#131e13",
+                    "on-primary-fixed": "#171e13",
+                    "surface-bright": "#fcf9f6",
+                    "on-tertiary-fixed": "#25181e",
+                    "secondary": "#556254",
+                    "on-tertiary-fixed-variant": "#534249",
+                    "tertiary-container": "#cbb4bc",
+                    "on-surface-variant": "#454841",
+                    "on-secondary": "#ffffff",
+                    "primary": "#596153",
+                    "on-secondary-fixed-variant": "#3e4a3d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px",
+                    "card": "24px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "sm": "12px",
+                    "md": "24px",
+                    "lg": "48px",
+                    "margin": "32px",
+                    "xl": "64px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["11px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fcf9f6;
+            background-image: radial-gradient(at 0% 0%, rgba(181, 189, 172, 0.15) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(214, 228, 210, 0.15) 0px, transparent 50%);
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0px 20px 40px rgba(62, 74, 61, 0.05);
+        }
+
+        .glass-table-header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b5bdac;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface antialiased overflow-x-hidden">
+<!-- Side Navigation Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface/70 backdrop-blur-xl border-r border-white/20 shadow-[0px_20px_40px_rgba(62,74,61,0.05)] flex flex-col p-gutter z-50">
+<div class="flex items-center gap-3 mb-10 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">package_2</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-semibold text-primary">AssetCentral</h1>
+<p class="text-[10px] font-label-md tracking-widest text-outline uppercase">Enterprise EAM</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low/50 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low/50 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="font-body-md">Assets</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-primary font-bold bg-secondary-container/50 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">move_up</span>
+<span class="font-body-md">Transfers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low/50 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span class="font-body-md">Audit</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low/50 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">event_available</span>
+<span class="font-body-md">Bookings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low/50 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">build</span>
+<span class="font-body-md">Maintenance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low/50 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">assessment</span>
+<span class="font-body-md">Reports</span>
+</a>
+</nav>
+<div class="pt-6 border-t border-white/20 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low/50 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="font-body-md">Activity Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low/50 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</div>
+<div class="mt-8 bg-primary-fixed/30 p-4 rounded-2xl">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover ring-2 ring-white" data-alt="A professional headshot of a corporate department head, medium close-up, soft studio lighting with a warm glow, wearing a neutral-toned business suit. The background is a clean, modern office environment with blurred glass partitions and lush green office plants. The aesthetic is sophisticated, airy, and high-end enterprise-focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBF58vAQjsyAyhwWct3-zgo1nWnoSOBzlPpebpfFsezq_zU0ZGzyYba1rBqw13GcmykTQeC3J5uof27Lnak2MmcvtyIG_g5ofRJzi8UtJO_YHuRc0gvMWTgbdNnoCFOKK49tuK6glXkdHUE0Cqx8LyE5teMuA0_vH3WGb0851YhwBbfMw9SEGpBQU0m2UlZ8bMWLmMoU8Y-PeFj4pijtltTKHk3-5A85WpiKk5zX9rEMH0J8gJQ1S5VfqBmjX3oKNXl_NQxl22QIhA"/>
+<div class="overflow-hidden">
+<p class="font-body-md font-bold truncate">Sarah Mitchell</p>
+<p class="text-[11px] text-outline truncate">Operations Lead</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="ml-64 min-h-screen">
+<!-- Top App Bar -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface/70 backdrop-blur-xl border-b border-white/20 shadow-sm flex justify-between items-center px-margin z-40">
+<div class="flex-1 max-w-xl">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[20px]">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-body-md focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search transfers, assets, or employees..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low/50 rounded-full transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low/50 rounded-full transition-all">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant/30 mx-2"></div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">DEPT: LOGISTICS</span>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="pt-24 px-margin pb-margin">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Transfers Management</h2>
+<p class="text-on-surface-variant mt-1">Review and authorize internal asset movement requests.</p>
+</div>
+<button class="bg-primary text-white px-6 py-2.5 rounded-full font-body-md font-semibold flex items-center gap-2 shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Transfer Request
+                </button>
+</div>
+<!-- KPI Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-8">
+<!-- Pending -->
+<div class="glass-card p-gutter rounded-card relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-tertiary-container/10 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<div class="flex items-start justify-between">
+<div>
+<p class="text-on-surface-variant font-label-md uppercase tracking-wider mb-2">Pending Transfers</p>
+<h3 class="text-4xl font-bold text-primary">14</h3>
+<div class="flex items-center gap-1 mt-4 text-[12px] text-on-tertiary-container bg-tertiary-container/30 px-2 py-0.5 rounded-full w-fit">
+<span class="material-symbols-outlined text-[14px]">priority_high</span>
+                                Requires Action
+                            </div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-primary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">pending_actions</span>
+</div>
+</div>
+</div>
+<!-- Approved -->
+<div class="glass-card p-gutter rounded-card relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-secondary-container/10 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<div class="flex items-start justify-between">
+<div>
+<p class="text-on-surface-variant font-label-md uppercase tracking-wider mb-2">Approved this Month</p>
+<h3 class="text-4xl font-bold text-primary">128</h3>
+<div class="flex items-center gap-1 mt-4 text-[12px] text-secondary bg-secondary-container/30 px-2 py-0.5 rounded-full w-fit">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                +12% from last month
+                            </div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-secondary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Rejected -->
+<div class="glass-card p-gutter rounded-card relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-error-container/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<div class="flex items-start justify-between">
+<div>
+<p class="text-on-surface-variant font-label-md uppercase tracking-wider mb-2">Rejected Requests</p>
+<h3 class="text-4xl font-bold text-primary">6</h3>
+<div class="flex items-center gap-1 mt-4 text-[12px] text-error bg-error-container/30 px-2 py-0.5 rounded-full w-fit">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                                View justifications
+                            </div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-error-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-error">cancel</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Table Section -->
+<div class="glass-card rounded-card overflow-hidden">
+<!-- Filters Bar -->
+<div class="p-6 border-b border-white/20 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="font-bold text-primary mr-2">Transfer Requests</span>
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button class="px-4 py-1.5 rounded-md text-body-md font-medium bg-white shadow-sm text-primary transition-all">All</button>
+<button class="px-4 py-1.5 rounded-md text-body-md font-medium text-outline hover:text-on-surface-variant transition-all">Pending</button>
+<button class="px-4 py-1.5 rounded-md text-body-md font-medium text-outline hover:text-on-surface-variant transition-all">Completed</button>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant/30 rounded-full text-body-md hover:bg-white/50 transition-all">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            Filter
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant/30 rounded-full text-body-md hover:bg-white/50 transition-all">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            Export
+                        </button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="glass-table-header">
+<tr class="text-outline border-b border-white/20">
+<th class="px-6 py-4 font-label-md uppercase tracking-wider">Asset Details</th>
+<th class="px-6 py-4 font-label-md uppercase tracking-wider">Origin (From)</th>
+<th class="px-6 py-4 font-label-md uppercase tracking-wider">Destination (To)</th>
+<th class="px-6 py-4 font-label-md uppercase tracking-wider">Reason</th>
+<th class="px-6 py-4 font-label-md uppercase tracking-wider">Request Date</th>
+<th class="px-6 py-4 font-label-md uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 font-label-md uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-black/[0.04]">
+<!-- Row 1 -->
+<tr class="hover:bg-primary-fixed/10 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">laptop_mac</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">MacBook Pro 16" (M3)</p>
+<p class="text-[12px] text-outline">SN: ASSET-88291</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container/40 flex items-center justify-center text-[10px] font-bold text-secondary">AM</div>
+<div>
+<p class="font-medium text-body-md">Alex Miller</p>
+<p class="text-[11px] text-outline">Marketing Dept</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container/40 flex items-center justify-center text-[10px] font-bold text-primary">SK</div>
+<div>
+<p class="font-medium text-body-md">Sanjay Kumar</p>
+<p class="text-[11px] text-outline">Development</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="text-body-md max-w-[200px] truncate">Team reallocation for Project Zenith</p>
+</td>
+<td class="px-6 py-5 text-body-md text-on-surface-variant">Oct 24, 2023</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-container/30 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary mr-1.5"></span>
+                                        Pending
+                                    </span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1.5 bg-secondary text-white rounded-lg text-[12px] font-bold hover:bg-secondary/90 transition-all active:scale-95">Approve</button>
+<button class="px-3 py-1.5 border border-error text-error rounded-lg text-[12px] font-bold hover:bg-error/5 transition-all active:scale-95">Reject</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary-fixed/10 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">camera</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Sony Alpha A7 IV</p>
+<p class="text-[12px] text-outline">SN: ASSET-44210</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container/40 flex items-center justify-center text-[10px] font-bold text-secondary">LC</div>
+<div>
+<p class="font-medium text-body-md">Laura Chen</p>
+<p class="text-[11px] text-outline">Content Production</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container/40 flex items-center justify-center text-[10px] font-bold text-primary">RB</div>
+<div>
+<p class="font-medium text-body-md">Robert Black</p>
+<p class="text-[11px] text-outline">Social Media</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="text-body-md max-w-[200px] truncate">Short-term loan for field shoot</p>
+</td>
+<td class="px-6 py-5 text-body-md text-on-surface-variant">Oct 25, 2023</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container/40 text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-1.5"></span>
+                                        Approved
+                                    </span>
+</td>
+<td class="px-6 py-5 text-right text-outline">
+<span class="material-symbols-outlined">more_vert</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary-fixed/10 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">display_settings</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Pro Display XDR</p>
+<p class="text-[12px] text-outline">SN: ASSET-11022</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container/40 flex items-center justify-center text-[10px] font-bold text-secondary">JD</div>
+<div>
+<p class="font-medium text-body-md">John Doe</p>
+<p class="text-[11px] text-outline">Executive Office</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container/40 flex items-center justify-center text-[10px] font-bold text-primary">JS</div>
+<div>
+<p class="font-medium text-body-md">Jane Smith</p>
+<p class="text-[11px] text-outline">Design Lead</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="text-body-md max-w-[200px] truncate">Equipment upgrade</p>
+</td>
+<td class="px-6 py-5 text-body-md text-on-surface-variant">Oct 22, 2023</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-error-container/40 text-error">
+<span class="w-1.5 h-1.5 rounded-full bg-error mr-1.5"></span>
+                                        Rejected
+                                    </span>
+</td>
+<td class="px-6 py-5 text-right text-outline">
+<span class="material-symbols-outlined">more_vert</span>
+</td>
+</tr>
+<!-- Row 4 (Pending) -->
+<tr class="hover:bg-primary-fixed/10 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">tablet_mac</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">iPad Pro 12.9"</p>
+<p class="text-[12px] text-outline">SN: ASSET-33120</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container/40 flex items-center justify-center text-[10px] font-bold text-secondary">MP</div>
+<div>
+<p class="font-medium text-body-md">Mike Peterson</p>
+<p class="text-[11px] text-outline">Sales</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container/40 flex items-center justify-center text-[10px] font-bold text-primary">AL</div>
+<div>
+<p class="font-medium text-body-md">Alice Lee</p>
+<p class="text-[11px] text-outline">UX Research</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="text-body-md max-w-[200px] truncate">User testing session requirements</p>
+</td>
+<td class="px-6 py-5 text-body-md text-on-surface-variant">Oct 26, 2023</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-container/30 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary mr-1.5"></span>
+                                        Pending
+                                    </span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1.5 bg-secondary text-white rounded-lg text-[12px] font-bold hover:bg-secondary/90 transition-all active:scale-95">Approve</button>
+<button class="px-3 py-1.5 border border-error text-error rounded-lg text-[12px] font-bold hover:bg-error/5 transition-all active:scale-95">Reject</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Footer Pagination -->
+<div class="p-6 border-t border-white/20 flex items-center justify-between">
+<p class="text-body-md text-outline">Showing <span class="font-bold text-on-surface">1-4</span> of <span class="font-bold text-on-surface">24</span> requests</p>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant/30 text-outline hover:bg-surface-container-low transition-all disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold text-body-md shadow-sm">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant/30 text-outline hover:bg-surface-container-low transition-all">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant/30 text-outline hover:bg-surface-container-low transition-all">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant/30 text-outline hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contextual Insights Section (Bento Extension) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mt-8">
+<div class="lg:col-span-2 glass-card p-gutter rounded-card">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">insights</span>
+                            Transfer Trends (Last 30 Days)
+                        </h4>
+<select class="bg-transparent border-none text-outline text-body-md focus:ring-0 cursor-pointer">
+<option>Daily</option>
+<option selected="">Weekly</option>
+<option>Monthly</option>
+</select>
+</div>
+<!-- Chart Placeholder -->
+<div class="h-48 w-full flex items-end gap-2 px-2">
+<div class="flex-1 bg-primary-container/40 rounded-t-lg transition-all hover:bg-primary-container" style="height: 40%"></div>
+<div class="flex-1 bg-primary-container/40 rounded-t-lg transition-all hover:bg-primary-container" style="height: 60%"></div>
+<div class="flex-1 bg-primary-container/40 rounded-t-lg transition-all hover:bg-primary-container" style="height: 45%"></div>
+<div class="flex-1 bg-primary-container/40 rounded-t-lg transition-all hover:bg-primary-container" style="height: 85%"></div>
+<div class="flex-1 bg-secondary-container/60 rounded-t-lg transition-all hover:bg-secondary-container" style="height: 70%"></div>
+<div class="flex-1 bg-primary-container/40 rounded-t-lg transition-all hover:bg-primary-container" style="height: 55%"></div>
+<div class="flex-1 bg-primary-container/40 rounded-t-lg transition-all hover:bg-primary-container" style="height: 90%"></div>
+<div class="flex-1 bg-primary-container/40 rounded-t-lg transition-all hover:bg-primary-container" style="height: 65%"></div>
+</div>
+<div class="flex justify-between mt-4 text-[11px] text-outline px-2">
+<span>Week 1</span>
+<span>Week 2</span>
+<span>Week 3</span>
+<span>Week 4</span>
+</div>
+</div>
+<div class="glass-card p-gutter rounded-card flex flex-col justify-between">
+<div>
+<h4 class="font-bold text-primary flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-[20px]">assignment_late</span>
+                            Urgent Attention
+                        </h4>
+<div class="space-y-4">
+<div class="flex items-start gap-3 p-3 rounded-xl bg-tertiary-container/10 border border-tertiary-container/20">
+<span class="material-symbols-outlined text-tertiary">warning</span>
+<div>
+<p class="text-body-md font-bold text-on-tertiary-container">3 Overdue Audits</p>
+<p class="text-[11px] text-on-tertiary-container/80">Associated with current transfers</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-xl bg-secondary-container/10 border border-secondary-container/20">
+<span class="material-symbols-outlined text-secondary">info</span>
+<div>
+<p class="text-body-md font-bold text-on-secondary-container">Asset Health Warning</p>
+<p class="text-[11px] text-on-secondary-container/80">SN-88291 requires maintenance before transfer</p>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 bg-surface-container-high rounded-xl text-primary font-bold text-body-md hover:bg-surface-container-highest transition-all">
+                        Resolve Alerts
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple Interaction logic
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (this.innerText.includes('Approve')) {
+                    const row = this.closest('tr');
+                    const badge = row.querySelector('.inline-flex');
+                    badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-1.5"></span>Approved';
+                    badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container/40 text-secondary';
+                    this.parentElement.innerHTML = '<span class="material-symbols-outlined text-outline">more_vert</span>';
+                } else if (this.innerText.includes('Reject')) {
+                    const row = this.closest('tr');
+                    const badge = row.querySelector('.inline-flex');
+                    badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-error mr-1.5"></span>Rejected';
+                    badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-error-container/40 text-error';
+                    this.parentElement.innerHTML = '<span class="material-symbols-outlined text-outline">more_vert</span>';
+                }
+            });
+        });
+
+        // Search Bar Focus Effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.01]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.01]');
+        });
+    </script>
+</body></html>
