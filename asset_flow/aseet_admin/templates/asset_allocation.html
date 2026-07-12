@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Asset Allocation | AssetFlow</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "inverse-on-surface": "#f3f0ee",
+                "secondary-fixed": "#dce2f3",
+                "on-error": "#ffffff",
+                "tertiary-container": "#b5bbc3",
+                "surface-bright": "#fcf9f6",
+                "on-primary-container": "#454d3f",
+                "on-surface": "#1c1c1a",
+                "inverse-primary": "#c1c9b8",
+                "primary-fixed": "#dde5d3",
+                "on-tertiary-container": "#454b52",
+                "tertiary": "#595f66",
+                "surface-dim": "#dcd9d7",
+                "surface-tint": "#596153",
+                "surface-container-high": "#eae8e5",
+                "error-container": "#ffdad6",
+                "background": "#fcf9f6",
+                "outline-variant": "#c5c7bf",
+                "on-primary-fixed": "#171e13",
+                "on-secondary-fixed-variant": "#404754",
+                "on-tertiary-fixed-variant": "#41474e",
+                "on-secondary": "#ffffff",
+                "surface": "#fcf9f6",
+                "surface-variant": "#e5e2df",
+                "on-surface-variant": "#454841",
+                "inverse-surface": "#31302f",
+                "surface-container-low": "#f6f3f0",
+                "on-tertiary": "#ffffff",
+                "surface-container-lowest": "#ffffff",
+                "on-background": "#1c1c1a",
+                "primary-fixed-dim": "#c1c9b8",
+                "on-primary": "#ffffff",
+                "secondary-container": "#dce2f3",
+                "on-tertiary-fixed": "#161c22",
+                "surface-container": "#f0edeb",
+                "primary-container": "#b5bdac",
+                "on-secondary-fixed": "#151c27",
+                "surface-container-highest": "#e5e2df",
+                "secondary-fixed-dim": "#c0c7d6",
+                "secondary": "#585f6c",
+                "error": "#ba1a1a",
+                "on-error-container": "#93000a",
+                "on-secondary-container": "#5e6572",
+                "on-primary-fixed-variant": "#41493c",
+                "outline": "#757871",
+                "tertiary-fixed-dim": "#c1c7cf",
+                "primary": "#596153",
+                "tertiary-fixed": "#dde3eb"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "xs": "4px",
+                "xl": "80px",
+                "md": "24px",
+                "gutter": "24px",
+                "lg": "48px",
+                "container-max": "1440px",
+                "sm": "12px",
+                "base": "8px"
+            },
+            "fontFamily": {
+                "body-md": ["Inter"],
+                "headline-lg": ["Inter"],
+                "display-lg": ["Inter"],
+                "label-sm": ["Inter"],
+                "label-md": ["Inter"],
+                "headline-md": ["Inter"],
+                "body-lg": ["Inter"],
+                "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fcf9f6; /* Custom brand cream */
+            color: #1c1c1a;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid #E2E8F0;
+        }
+        .custom-shadow {
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        .primary-btn-shadow {
+            box-shadow: 0px 4px 12px rgba(181, 189, 172, 0.3);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full z-50 flex flex-col py-6 bg-surface-container-lowest border-r border-outline-variant w-72 h-screen hidden md:flex">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container">inventory_2</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">AssetFlow</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-70">Enterprise Resource Planning</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer">
+<span class="material-symbols-outlined">domain</span>
+<span class="font-label-md text-label-md">Departments</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer">
+<span class="material-symbols-outlined">category</span>
+<span class="font-label-md text-label-md">Asset Categories</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md text-label-md">Employee Directory</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Assets</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary font-semibold border-r-4 border-primary bg-surface-container-high transition-all cursor-pointer">
+<span class="material-symbols-outlined">assignment_ind</span>
+<span class="font-label-md text-label-md">Asset Allocation</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer">
+<span class="material-symbols-outlined">swap_horiz</span>
+<span class="font-label-md text-label-md">Transfer Requests</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-label-md text-label-md">Resource Booking</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer">
+<span class="material-symbols-outlined">build</span>
+<span class="font-label-md text-label-md">Maintenance</span>
+</div>
+</nav>
+<div class="px-4 mt-auto space-y-1">
+<button class="w-full mb-4 flex items-center justify-center gap-2 bg-primary-container text-on-primary-container py-3 rounded-xl font-label-md primary-btn-shadow hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+                New Asset
+            </button>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md">Notifications</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-72 flex-1 min-h-screen">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-40 w-full h-16 bg-surface-bright shadow-sm flex justify-between items-center px-gutter">
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center bg-surface-container-low rounded-full px-4 py-1.5 gap-2 border border-outline-variant/30">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md w-48 lg:w-64" placeholder="Search allocations..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low text-on-surface-variant relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a female asset manager in a minimalist office environment with soft natural lighting and sage green accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB89nFm-rtm2Al_7CVd0xu8dRk7T902p0JGdlE0hZU9O7zf6YSSZszsxtdGXuEfn3KDDyWajI1joWJH_dRBbK0orvxzxdp5n-cqbNEbjIg7KQVbc9IiGNTvidf2UTMfvCLw3S9XbfwCw7GXmBllohB9LI6vxBOptGfAV1G8Q_FR4ghCCwXhB6Y4tjsQ0NDdLHYVst_M9buvdivEPnrlmQxwIYhBk9fAhvOIyDy-cHgVwXo_G_fU5B1_1OYBjxkjg0k0fX1vsahjpBQ"/>
+</div>
+</div>
+</header>
+<!-- Page Header -->
+<div class="px-gutter pt-lg pb-md flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background tracking-tight">Asset Allocation</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage and track company assets assigned to employees.</p>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-3 rounded-xl font-label-md flex items-center gap-2 primary-btn-shadow hover:opacity-90 active:scale-95 transition-all" onclick="document.getElementById('new-allocation-modal').classList.remove('hidden')">
+<span class="material-symbols-outlined">person_add</span>
+                New Allocation
+            </button>
+</div>
+<!-- Content Body: Allocation Table -->
+<section class="px-gutter pb-xl">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden custom-shadow">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Asset Name</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Assigned Employee</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Department</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Allocation Date</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Expected Return</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<!-- Row 1: Overdue/Soon Amber -->
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">laptop_mac</span>
+</div>
+<span class="font-body-md text-body-md font-medium">MacBook Pro M3 (IT-042)</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a male employee in business casual attire with a blurred office background, soft lighting, professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpL9SZTlthDP7X734HHijCR3mecu5HoQeuZWWEOI3Cnwf1LLbIJOA9b28U4z2KHIaErr0_9j_L5K4rwJHCwHWE3GarduBYfxOpxxTF05fF6I1eXOjCk9hgsRFZhLP5bN2-GPT-TJrjr1yhjbyVbYqGkODJJOaSC0W5BeMz50qZTUnXU3BoQ5uGZpKPsEkGJ-80tXmvI4oO6qmOBNcJi0Wm3_Mz1WaPIPpSx0G4S5FmiacxIeVmBU0M9BM8aPzQyjWAOmoOyKi2szY"/>
+</div>
+<span class="font-label-md text-label-md">Alex Rivers</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-[12px] font-semibold">Engineering</span>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-on-surface-variant">Oct 12, 2023</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-1.5 text-amber-600 bg-amber-50 px-2 py-1 rounded-lg w-fit">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<span class="font-label-md text-label-md">Oct 26, 2023</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-primary font-label-md text-label-md border border-primary/20 px-4 py-2 rounded-lg hover:bg-primary/5 transition-all" onclick="openReturnModal('MacBook Pro M3 (IT-042)', 'Alex Rivers')">
+                                        Return Asset
+                                    </button>
+</td>
+</tr>
+<!-- Row 2: Standard -->
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">tablet_android</span>
+</div>
+<span class="font-body-md text-body-md font-medium">iPad Air 5th Gen (DS-012)</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a female professional smiling warmly, high-key lighting, minimalist business environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlEuWkIIppWK3FTV1rSuHTVHx9AqePS59QTXQXLimK0mBSQs25Tu1nn6D5A4HQDkyN7vYGNKguT-KpVDs_61DpG7yTGWugzDulYOhRuolSMO7VLFLvK9euASiuveCcANYGXv9L2avHuTUZ5SsuklEoqzyOt0JddT5lX71e5LjO2vxgeu2MmAz7XUE3vPDROq2k7mGD0UwpAV2Lu7y6rkloPCLspun8IaCcRoO7HKrw1yScxs4l6EF-yoIg5V_0ZP_Vz6xXphLrGCY"/>
+</div>
+<span class="font-label-md text-label-md">Sarah Chen</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-[12px] font-semibold">Design</span>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-on-surface-variant">Nov 01, 2023</td>
+<td class="px-6 py-5 font-body-md text-body-md text-on-surface-variant">Dec 15, 2023</td>
+<td class="px-6 py-5 text-right">
+<button class="text-primary font-label-md text-label-md border border-primary/20 px-4 py-2 rounded-lg hover:bg-primary/5 transition-all" onclick="openReturnModal('iPad Air 5th Gen (DS-012)', 'Sarah Chen')">
+                                        Return Asset
+                                    </button>
+</td>
+</tr>
+<!-- Row 3: Standard -->
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">camera_alt</span>
+</div>
+<span class="font-body-md text-body-md font-medium">Sony Alpha A7 IV (MK-009)</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Profile photo of a young creative professional with a modern hairstyle, soft studio lighting, neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8Gqqd4N5nvOZXokEMTejK6cIxQMzIikWjUEhIAB2ZxGBoGzUo8uwf1LzwumY2Zzg5pW6_oUrWYou_-SnYKA6gSUQ_pTTnE3IpMttRZvWqV76kKhOhLUoiZBMFgpSAz8e3i1qsnDOj8NEjnjeue9_Rq7G6fgL5fJENCwEpORhySpCizSdvbVQUxw8hoOAECFXyTfXzrDLe3NWyflgl0hjqDsKYV24KPCNJdvJaH2NDi_Inmokc3KRyS9IdEh4Fw8hcMYLHb8CYe9I"/>
+</div>
+<span class="font-label-md text-label-md">Marcus Jordan</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-[12px] font-semibold">Marketing</span>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-on-surface-variant">Oct 28, 2023</td>
+<td class="px-6 py-5 font-body-md text-body-md text-on-surface-variant">Nov 30, 2023</td>
+<td class="px-6 py-5 text-right">
+<button class="text-primary font-label-md text-label-md border border-primary/20 px-4 py-2 rounded-lg hover:bg-primary/5 transition-all" onclick="openReturnModal('Sony Alpha A7 IV (MK-009)', 'Marcus Jordan')">
+                                        Return Asset
+                                    </button>
+</td>
+</tr>
+<!-- Row 4: Soon Amber -->
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">headset</span>
+</div>
+<span class="font-body-md text-body-md font-medium">Bose QC45 Headphones (IT-099)</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional avatar of a focused office worker, crisp details, elegant composition, high-quality photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9aG3qLhi1vqjTx1CtZnxs8vlhocxVlvAlDI9wd9zDR0rdcnPfIUsC5K6M8hw61w_4-I6LVAcr6KvycuuY-3AUL7qQda9YOs0AaX01wgLCUv97LQ4zBdeGTOQkDjBRY2XFt_0qS6RgWDckq-Tr1EYv2KviR6vuFx7SszUP0KYWF5acj5_UkN9btS_bsD4CrcONuqLAvxSsPrEVtFLl-xX6Vjxu49DraKlxmUziz49kGtbp0_Wm6juBp5QsNF8EbaBCX1iBs1e93IU"/>
+</div>
+<span class="font-label-md text-label-md">Elena Rodriguez</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-[12px] font-semibold">Sales</span>
+</td>
+<td class="px-6 py-5 font-body-md text-body-md text-on-surface-variant">Oct 15, 2023</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-1.5 text-amber-600 bg-amber-50 px-2 py-1 rounded-lg w-fit">
+<span class="material-symbols-outlined text-[18px]">event</span>
+<span class="font-label-md text-label-md">Oct 27, 2023</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-primary font-label-md text-label-md border border-primary/20 px-4 py-2 rounded-lg hover:bg-primary/5 transition-all" onclick="openReturnModal('Bose QC45 Headphones (IT-099)', 'Elena Rodriguez')">
+                                        Return Asset
+                                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-surface-container-low flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Showing 4 of 24 allocations</span>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg border border-outline-variant hover:bg-surface-bright disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-2 rounded-lg border border-outline-variant hover:bg-surface-bright">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Return Asset Modal -->
+<div class="fixed inset-0 z-[100] hidden flex items-center justify-center px-4" id="return-modal">
+<div class="absolute inset-0 bg-surface-dim/40 backdrop-blur-sm" onclick="closeReturnModal()"></div>
+<div class="relative bg-surface-container-lowest w-full max-w-md rounded-2xl p-8 custom-shadow border border-outline-variant glass-card">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background">Return Asset</h3>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1" id="modal-subtitle">Recording return for MacBook Pro M3</p>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors" onclick="closeReturnModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="space-y-6" onsubmit="event.preventDefault(); closeReturnModal();">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Asset Condition</label>
+<div class="grid grid-cols-2 gap-3">
+<label class="cursor-pointer">
+<input checked="" class="hidden peer" name="condition" type="radio" value="excellent"/>
+<div class="flex items-center justify-center py-3 px-4 rounded-xl border border-outline-variant peer-checked:border-primary peer-checked:bg-primary-container/10 peer-checked:text-primary transition-all text-on-surface-variant font-label-md text-label-md">
+                                Excellent
+                            </div>
+</label>
+<label class="cursor-pointer">
+<input class="hidden peer" name="condition" type="radio" value="good"/>
+<div class="flex items-center justify-center py-3 px-4 rounded-xl border border-outline-variant peer-checked:border-primary peer-checked:bg-primary-container/10 peer-checked:text-primary transition-all text-on-surface-variant font-label-md text-label-md">
+                                Good
+                            </div>
+</label>
+<label class="cursor-pointer">
+<input class="hidden peer" name="condition" type="radio" value="fair"/>
+<div class="flex items-center justify-center py-3 px-4 rounded-xl border border-outline-variant peer-checked:border-primary peer-checked:bg-primary-container/10 peer-checked:text-primary transition-all text-on-surface-variant font-label-md text-label-md">
+                                Fair
+                            </div>
+</label>
+<label class="cursor-pointer">
+<input class="hidden peer" name="condition" type="radio" value="damaged"/>
+<div class="flex items-center justify-center py-3 px-4 rounded-xl border border-outline-variant peer-checked:border-primary peer-checked:bg-primary-container/10 peer-checked:text-primary transition-all text-on-surface-variant font-label-md text-label-md">
+                                Damaged
+                            </div>
+</label>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Notes</label>
+<textarea class="w-full rounded-xl border-outline-variant focus:border-primary focus:ring-primary/20 text-body-md font-body-md bg-white p-4" placeholder="Add any observations or damage reports..." rows="3"></textarea>
+</div>
+<div class="flex gap-3 pt-2">
+<button class="flex-1 py-3 border border-outline-variant text-on-surface-variant rounded-xl font-label-md hover:bg-surface-container transition-all" onclick="closeReturnModal()" type="button">
+                        Cancel
+                    </button>
+<button class="flex-1 py-3 bg-primary text-white rounded-xl font-label-md primary-btn-shadow hover:opacity-90 active:scale-95 transition-all" type="submit">
+                        Confirm Return
+                    </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Simple Feedback Toast Container -->
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[200] opacity-0 transition-opacity pointer-events-none" id="toast">
+<div class="bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-full flex items-center gap-3 shadow-lg">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span class="font-label-md text-label-md">Asset return recorded successfully</span>
+</div>
+</div>
+<script>
+        function openReturnModal(assetName, employeeName) {
+            const modal = document.getElementById('return-modal');
+            const subtitle = document.getElementById('modal-subtitle');
+            subtitle.innerText = `Recording return for ${assetName} from ${employeeName}`;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeReturnModal() {
+            const modal = document.getElementById('return-modal');
+     
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+            
+            // Show toast feedback for a moment
+            const toast = document.getElementById('toast');
+            toast.style.opacity = '1';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 3000);
+        }
+
+        // Add a micro-interaction for the sidebar tabs
+        document.querySelectorAll('nav div').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('nav div').forEach(t => {
+                    t.classList.remove('text-primary', 'font-semibold', 'border-r-4', 'border-primary', 'bg-surface-container-high');
+                    t.classList.add('text-on-surface-variant');
+                });
+                tab.classList.add('text-primary', 'font-semibold', 'border-r-4', 'border-primary', 'bg-surface-container-high');
+                tab.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>
