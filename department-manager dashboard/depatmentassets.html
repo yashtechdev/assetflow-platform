@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AssetCentral - Enterprise Asset Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .glass-header {
+            background: rgba(252, 249, 246, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        body {
+            background-color: #fcf9f6;
+            color: #1c1c1a;
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for data tables */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #b5bdac;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#eae8e5",
+                      "on-primary-fixed-variant": "#41493c",
+                      "tertiary-fixed": "#f5dce4",
+                      "primary-fixed": "#dde5d3",
+                      "secondary-fixed": "#d9e6d5",
+                      "on-secondary-container": "#596658",
+                      "tertiary": "#6c5961",
+                      "surface-tint": "#596153",
+                      "primary-fixed-dim": "#c1c9b8",
+                      "secondary-fixed-dim": "#bdcab9",
+                      "on-background": "#1c1c1a",
+                      "surface-container-highest": "#e5e2df",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#1c1c1a",
+                      "on-primary-container": "#454d3f",
+                      "surface": "#fcf9f6",
+                      "inverse-primary": "#c1c9b8",
+                      "on-tertiary-container": "#56454c",
+                      "on-error-container": "#93000a",
+                      "inverse-on-surface": "#f3f0ee",
+                      "surface-container-low": "#f6f3f0",
+                      "surface-variant": "#e5e2df",
+                      "outline-variant": "#c5c7bf",
+                      "surface-dim": "#dcd9d7",
+                      "outline": "#757871",
+                      "on-tertiary": "#ffffff",
+                      "surface-container": "#f0edeb",
+                      "inverse-surface": "#31302f",
+                      "primary-container": "#b5bdac",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed-dim": "#d8c0c9",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error": "#ffffff",
+                      "background": "#fcf9f6",
+                      "error": "#ba1a1a",
+                      "secondary-container": "#d6e4d2",
+                      "on-secondary-fixed": "#131e13",
+                      "on-primary-fixed": "#171e13",
+                      "surface-bright": "#fcf9f6",
+                      "on-tertiary-fixed": "#25181e",
+                      "secondary": "#556254",
+                      "on-tertiary-fixed-variant": "#534249",
+                      "tertiary-container": "#cbb4bc",
+                      "on-surface-variant": "#454841",
+                      "on-secondary": "#ffffff",
+                      "primary": "#596153",
+                      "on-secondary-fixed-variant": "#3e4a3d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "2xl": "1.5rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "gutter": "24px",
+                      "xs": "4px",
+                      "sm": "12px",
+                      "md": "24px",
+                      "lg": "48px",
+                      "margin": "32px",
+                      "xl": "64px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "label-md": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-sm": ["11px", {"lineHeight": "1", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                      "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background min-h-screen text-on-surface">
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface/70 dark:bg-surface-dim/70 backdrop-blur-xl border-r border-white/20 shadow-[0px_20px_40px_rgba(62,74,61,0.05)] flex flex-col p-gutter z-50">
+<div class="mb-lg px-2">
+<h1 class="font-headline-sm text-headline-sm font-semibold text-primary">AssetCentral</h1>
+<p class="text-on-surface-variant font-label-md text-[10px] tracking-widest uppercase">Enterprise EAM</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:text-primary transition-colors hover:bg-surface-container-low/50 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary font-bold bg-secondary-container/50 rounded-lg transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-body-md">Assets</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:text-primary transition-colors hover:bg-surface-container-low/50 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="move_up">move_up</span>
+<span class="font-body-md">Transfers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:text-primary transition-colors hover:bg-surface-container-low/50 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="font-body-md">Audit</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:text-primary transition-colors hover:bg-surface-container-low/50 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span class="font-body-md">Bookings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:text-primary transition-colors hover:bg-surface-container-low/50 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+<span class="font-body-md">Maintenance</span>
+</a>
+<div class="pt-4 mt-4 border-t border-surface-variant/50">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:text-primary transition-colors hover:bg-surface-container-low/50 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-body-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline hover:text-primary transition-colors hover:bg-surface-container-low/50 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</div>
+</nav>
+<div class="mt-auto pt-gutter">
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-2xl border border-white/20">
+<div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a department head in corporate attire, soft studio lighting, high-end professional photography style, light neutral background, enterprise management aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD-A6EeBuFx-cdlm-hfAaRFJ4wayP-cucymep7S7JL5PoffQHfYVdKEPVKCBony-Zf_DjW67SvLZ_rwfuPGy7pBZzKpSjZIIEM-UdDC6BVEy-6sAeabr34cZ1Y_-bOlrUcSzaSwe1R6JuD6GTmgSp2oOQj998Ky8hf9lCS5TTcCUMMDllPwe4BYNkVhp_r1wSXRwlOvNekgdN7DLqsnb_D-IIGRQv8Ae8eexBUVfJyoQpwSlCsAIqh4QpqffY31uSANKQNpojNP3U"/>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-on-surface truncate">Marcus Sterling</p>
+<p class="text-[10px] text-on-surface-variant truncate">Department Head</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="pl-64 min-h-screen">
+<!-- Top App Bar -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface/70 backdrop-blur-xl border-b border-white/20 z-40 flex justify-between items-center px-margin">
+<div class="flex items-center gap-gutter w-1/2">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full font-body-md focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="Search physical resources..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<button class="ml-2 bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md flex items-center gap-2 hover:shadow-lg hover:shadow-primary/20 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+                    Register New Asset
+                </button>
+</div>
+</header>
+<div class="pt-24 px-margin pb-margin">
+<!-- Page Heading & Summary Cards -->
+<div class="flex flex-col gap-gutter">
+<header>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Asset Inventory</h2>
+<p class="text-on-surface-variant font-body-lg">Manage and monitor department physical resources.</p>
+</header>
+<!-- High-level Condition Summary (Bento-lite) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="glass-card p-gutter rounded-2xl flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-primary bg-primary-container/30 p-2 rounded-xl" data-icon="verified">verified</span>
+<span class="text-label-md text-secondary">+12% vs last month</span>
+</div>
+<h3 class="text-on-surface-variant font-label-md uppercase tracking-wider mt-2">Excellent</h3>
+<p class="text-headline-md font-bold">1,248</p>
+</div>
+<div class="glass-card p-gutter rounded-2xl flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-secondary bg-secondary-container/30 p-2 rounded-xl" data-icon="check_circle">check_circle</span>
+<span class="text-label-md text-on-surface-variant">Optimal range</span>
+</div>
+<h3 class="text-on-surface-variant font-label-md uppercase tracking-wider mt-2">Good</h3>
+<p class="text-headline-md font-bold">852</p>
+</div>
+<div class="glass-card p-gutter rounded-2xl flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-tertiary bg-tertiary-container/30 p-2 rounded-xl" data-icon="build">build</span>
+<span class="text-label-md text-tertiary">4 items urgent</span>
+</div>
+<h3 class="text-on-surface-variant font-label-md uppercase tracking-wider mt-2">Needs Repair</h3>
+<p class="text-headline-md font-bold">42</p>
+</div>
+<div class="glass-card p-gutter rounded-2xl flex flex-col gap-2 border-error/10">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-error bg-error-container/30 p-2 rounded-xl" data-icon="dangerous">dangerous</span>
+<span class="text-label-md text-error">Requires attention</span>
+</div>
+<h3 class="text-on-surface-variant font-label-md uppercase tracking-wider mt-2">Damaged</h3>
+<p class="text-headline-md font-bold">08</p>
+</div>
+</div>
+<!-- Advanced Filters -->
+<div class="glass-card p-6 rounded-2xl flex flex-wrap items-center gap-4">
+<div class="flex flex-col gap-1 min-w-[160px]">
+<label class="text-[10px] font-bold text-on-surface-variant uppercase ml-1">Category</label>
+<select class="bg-surface-container-low border-none rounded-lg text-body-md py-2 px-3 focus:ring-1 focus:ring-primary appearance-none cursor-pointer">
+<option>All Categories</option>
+<option>IT Equipment</option>
+<option>Furniture</option>
+<option>Specialized Lab Gear</option>
+<option>Fleet Vehicles</option>
+</select>
+</div>
+<div class="flex flex-col gap-1 min-w-[140px]">
+<label class="text-[10px] font-bold text-on-surface-variant uppercase ml-1">Status</label>
+<select class="bg-surface-container-low border-none rounded-lg text-body-md py-2 px-3 focus:ring-1 focus:ring-primary appearance-none cursor-pointer">
+<option>Any Status</option>
+<option>Assigned</option>
+<option>In Storage</option>
+<option>In Maintenance</option>
+</select>
+</div>
+<div class="flex flex-col gap-1 min-w-[140px]">
+<label class="text-[10px] font-bold text-on-surface-variant uppercase ml-1">Condition</label>
+<select class="bg-surface-container-low border-none rounded-lg text-body-md py-2 px-3 focus:ring-1 focus:ring-primary appearance-none cursor-pointer">
+<option>All Conditions</option>
+<option>Excellent</option>
+<option>Good</option>
+<option>Needs Repair</option>
+<option>Damaged</option>
+</select>
+</div>
+<div class="flex flex-col gap-1 min-w-[200px]">
+<label class="text-[10px] font-bold text-on-surface-variant uppercase ml-1">Date Range</label>
+<div class="flex items-center bg-surface-container-low rounded-lg px-3 py-2">
+<span class="material-symbols-outlined text-[18px] text-outline mr-2" data-icon="calendar_today">calendar_today</span>
+<input class="bg-transparent border-none p-0 text-body-md focus:ring-0 w-full" type="text" value="Jan 1, 2024 - Dec 31, 2024"/>
+</div>
+</div>
+<div class="ml-auto self-end flex gap-2">
+<button class="bg-surface-container-highest text-on-surface px-4 py-2.5 rounded-lg font-label-md hover:bg-surface-variant transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list_off">filter_list_off</span>
+                            Clear
+                        </button>
+<button class="bg-secondary text-on-secondary px-6 py-2.5 rounded-lg font-label-md hover:shadow-lg hover:shadow-secondary/20 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="tune">tune</span>
+                            Apply Filters
+                        </button>
+</div>
+</div>
+<!-- Enhanced Asset Table -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container/50 border-b border-surface-variant/30">
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Asset Name</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Allocation Date</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Condition</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Last Maint.</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Next Maint.</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">QR Code</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant/20">
+<!-- Row 1 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden border border-white/50">
+<img class="w-full h-full object-cover" data-alt="High-performance sleek professional laptop, minimalist product photography, metallic gray finish, soft ambient lighting, enterprise hardware aesthetic, clean composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkiYD-cwpMEcFXNTkfozl28xHBg6MLuKxMHrbzme76_IlnGcGng0Qtir8vyligjZQB9PzMy6wgf8-0JOYkQ6xV4HoxOh8PeUt8MeY3e5x8laWAFUSWyNi2Kl3BdKlcNualTedyyuyf2wlcEce62mLMaIo9ANQidGH13Wy8Dj55YKNLvOsG7-WRjjSdQxDl8IhPOxvjvBmS_mwpIMz4KvasPebKPiW_CeFEECdV_mCwShiNcjQBf9mHeheMBoUrAD6yIJ5ry-oHBaM"/>
+</div>
+<div>
+<div class="font-body-md font-semibold text-on-surface">ProBook X1 Gen 4</div>
+<div class="text-[12px] text-on-surface-variant">SN: 4920-XLT-992</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">Oct 12, 2023</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-primary-container/20 text-primary text-[11px] font-bold uppercase tracking-wider flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                            Excellent
+                                        </span>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">Mar 15, 2024</td>
+<td class="px-6 py-4 font-body-md text-on-surface">Sep 15, 2024</td>
+<td class="px-6 py-4">
+<div class="w-8 h-8 rounded border border-surface-variant/50 p-1 bg-white opacity-60 hover:opacity-100 transition-opacity cursor-zoom-in">
+<span class="material-symbols-outlined text-[24px] text-on-surface-variant" data-icon="qr_code_2">qr_code_2</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="relative inline-block text-left" x-data="{ open: false }">
+<button @click="open = !open" class="p-2 hover:bg-surface-container rounded-full transition-colors text-on-surface-variant group-hover:text-primary">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+<!-- Simple Actions Dropdown Placeholder logic -->
+<div class="hidden group-hover:block absolute right-0 top-10 w-48 glass-card border border-white/40 shadow-xl rounded-xl z-10 py-2">
+<a class="flex items-center gap-3 px-4 py-2 text-body-md text-on-surface hover:bg-primary/5" href="#"><span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span> View</a>
+<a class="flex items-center gap-3 px-4 py-2 text-body-md text-on-surface hover:bg-primary/5" href="#"><span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span> Edit</a>
+<a class="flex items-center gap-3 px-4 py-2 text-body-md text-on-surface hover:bg-primary/5" href="#"><span class="material-symbols-outlined text-[18px]" data-icon="swap_horiz">swap_horiz</span> Transfer</a>
+<a class="flex items-center gap-3 px-4 py-2 text-body-md text-on-surface hover:bg-primary/5" href="#"><span class="material-symbols-outlined text-[18px]" data-icon="keyboard_return">keyboard_return</span> Return</a>
+<a class="flex items-center gap-3 px-4 py-2 text-body-md text-on-surface hover:bg-primary/5" href="#"><span class="material-symbols-outlined text-[18px]" data-icon="build">build</span> Maintenance</a>
+<a class="flex items-center gap-3 px-4 py-2 text-body-md text-on-surface hover:bg-primary/5" href="#"><span class="material-symbols-outlined text-[18px]" data-icon="history">history</span> History</a>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden border border-white/50">
+<img class="w-full h-full object-cover" data-alt="Ergonomic high-end mesh office chair, professional executive workspace design, studio lighting, soft shadows, neutral background, modern interior office aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJtse0FReQdZWlstDNx4jfzunWUtIStjv2wNS1o0-c08f6e3NM4k7GfLBPzxxBc7cjrFgK_osPJaao-U8duMsf5_u0523KoATtBVpsA4mHJYzkkypQen3QAQ_8_jnLHIWqwGN94bgWKl4HzmaIUnMjWN4X3FaRiMVVa-_7EVvOj9s-wn7SDO2ettMqC6fMnf5O85SBFhmnBZUH-RkLh7ZlcZIp7glup0kxxvprKx5BYdJRDSelEIBcShRQ2gGox3fC9quvBjRw3gE"/>
+</div>
+<div>
+<div class="font-body-md font-semibold text-on-surface">ErgoFlow Task Chair</div>
+<div class="text-[12px] text-on-surface-variant">FUR-202-B7</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">Jan 20, 2024</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-secondary-container/30 text-on-secondary-container text-[11px] font-bold uppercase tracking-wider flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                            Good
+                                        </span>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">N/A</td>
+<td class="px-6 py-4 font-body-md text-on-surface">Jan 20, 2025</td>
+<td class="px-6 py-4">
+<div class="w-8 h-8 rounded border border-surface-variant/50 p-1 bg-white opacity-60 hover:opacity-100 transition-opacity cursor-zoom-in">
+<span class="material-symbols-outlined text-[24px] text-on-surface-variant" data-icon="qr_code_2">qr_code_2</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors text-on-surface-variant group-hover:text-primary">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden border border-white/50">
+<img class="w-full h-full object-cover" data-alt="Digital wide-format printer and scanner, office technology equipment, clean product shot, professional lighting, modern corporate office environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA-DdP4Wkn1afa8VSqp4Xd8tah7KhQTzhsZrkeYp4XKTA1Yp0Omc83xS7md75prnG-e3CmnYlG9XSMAonNKMIAuHjSsYWgXg8oO7Sxzo7UX4ur3PPijCrUh1R7C2uaqGqSBtalDD7hU8btkSJWCnVQn53b74y4G13Uyq021Am2P32wfKSj2C48W0DSjDDynKAXYj0gIA9mO6w9kQNXQgojt42UeOn-_1W_uiafVJxI3D2rTI_coNJBlBTVcYr4Qs6c-tm5UxfstOE"/>
+</div>
+<div>
+<div class="font-body-md font-semibold text-on-surface">PrintMax Multi 900</div>
+<div class="text-[12px] text-on-surface-variant">SN: PM9-7721-S</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">May 05, 2022</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-tertiary-container/30 text-on-tertiary-container text-[11px] font-bold uppercase tracking-wider flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                                            Needs Repair
+                                        </span>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">Dec 12, 2023</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant font-bold">Urgent</td>
+<td class="px-6 py-4">
+<div class="w-8 h-8 rounded border border-surface-variant/50 p-1 bg-white opacity-60 hover:opacity-100 transition-opacity cursor-zoom-in">
+<span class="material-symbols-outlined text-[24px] text-on-surface-variant" data-icon="qr_code_2">qr_code_2</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors text-on-surface-variant group-hover:text-primary">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-white/40 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden border border-white/50">
+<img class="w-full h-full object-cover" data-alt="High-end studio monitor and display, professional design setup, 5k resolution screen, thin bezels, minimalist aesthetic, studio workspace lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu23_8qAoFOAzjem8KyFdxtxbCHhfVCNB2yQhxD6PKXsace3XVEj7ODV5EJ0eJQruUbaf4Gb1YoSPDn1hJQvwQpxNN1-VrryEc4p1T8AEuOda2p4Qfto6NGn1D7XH3ugsu-lfTOWKW4qqYq3GC9G_THkGYpquYbVLvYjI54aD21ZBP2r1H2iboQaLGxiljwxy30QIYDUWYGzEY1NGk8cwINNqlluQWip2MZXBxV_-w-ONEGm5kX2qfZ6XhcMR0DsTy9pLO_MestEs"/>
+</div>
+<div>
+<div class="font-body-md font-semibold text-on-surface">UltraVision 27" Display</div>
+<div class="text-[12px] text-on-surface-variant">SN: UV-550-LCD</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">Nov 30, 2023</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-primary-container/20 text-primary text-[11px] font-bold uppercase tracking-wider flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                            Excellent
+                                        </span>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">Mar 01, 2024</td>
+<td class="px-6 py-4 font-body-md text-on-surface">Mar 01, 2025</td>
+<td class="px-6 py-4">
+<div class="w-8 h-8 rounded border border-surface-variant/50 p-1 bg-white opacity-60 hover:opacity-100 transition-opacity cursor-zoom-in">
+<span class="material-symbols-outlined text-[24px] text-on-surface-variant" data-icon="qr_code_2">qr_code_2</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors text-on-surface-variant group-hover:text-primary">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="p-4 border-t border-surface-variant/20 flex items-center justify-between bg-surface-container/30">
+<p class="font-body-md text-on-surface-variant">Showing 1 to 4 of 2,150 assets</p>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center bg-primary text-on-primary rounded-lg font-label-md">1</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container rounded-lg font-label-md">2</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container rounded-lg font-label-md">3</button>
+<span class="px-2">...</span>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container rounded-lg font-label-md">54</button>
+<button class="p-2 hover:bg-surface-container rounded-lg">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate card entries
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+
+            // Handle row hover effects logic via JS if extra flair is needed
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                row.addEventListener('mouseenter', () => {
+                    row.style.boxShadow = 'inset 4px 0 0 #596153';
+                });
+                row.addEventListener('mouseleave', () => {
+                    row.style.boxShadow = 'none';
+                });
+            });
+        });
+    </script>
+</body></html>
