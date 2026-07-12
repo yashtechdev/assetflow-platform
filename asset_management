@@ -1,0 +1,502 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AssetFlow | Assets Management</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f3f0ee",
+                        "secondary-fixed": "#dce2f3",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#b5bbc3",
+                        "surface-bright": "#fcf9f6",
+                        "on-primary-container": "#454d3f",
+                        "on-surface": "#1c1c1a",
+                        "inverse-primary": "#c1c9b8",
+                        "primary-fixed": "#dde5d3",
+                        "on-tertiary-fixed-variant": "#41474e",
+                        "on-secondary": "#ffffff",
+                        "surface": "#fcf9f6",
+                        "surface-variant": "#e5e2df",
+                        "on-surface-variant": "#454841",
+                        "inverse-surface": "#31302f",
+                        "surface-container-low": "#f6f3f0",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1c1c1a",
+                        "primary-fixed-dim": "#c1c9b8",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#dce2f3",
+                        "on-tertiary-fixed": "#161c22",
+                        "surface-container": "#f0edeb",
+                        "primary-container": "#b5bdac",
+                        "on-secondary-fixed": "#151c27",
+                        "surface-container-highest": "#e5e2df",
+                        "secondary-fixed-dim": "#c0c7d6",
+                        "secondary": "#585f6c",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#5e6572",
+                        "on-primary-fixed-variant": "#41493c",
+                        "outline": "#757871",
+                        "tertiary-fixed-dim": "#c1c7cf",
+                        "primary": "#596153",
+                        "tertiary-fixed": "#dde3eb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "80px",
+                        "md": "24px",
+                        "gutter": "24px",
+                        "lg": "48px",
+                        "container-max": "1440px",
+                        "sm": "12px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #fcf9f6; color: #1c1c1a; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { backdrop-filter: blur(20px); background: rgba(255, 255, 255, 0.8); }
+        .asset-card-shadow { box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e5e2df; border-radius: 10px; }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-hidden">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full z-50 flex flex-col py-6 bg-surface-container-lowest dark:bg-surface-container-low border-r border-outline-variant w-72 h-screen">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md text-primary leading-none">AssetFlow</h1>
+<p class="text-[10px] uppercase tracking-widest text-outline mt-1">Enterprise ERP</p>
+</div>
+</div>
+<div class="flex-1 px-3 space-y-1 overflow-y-auto"><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-150" href="{{DATA:SCREEN:SCREEN_24}}"><span class="material-symbols-outlined">dashboard</span><span class="font-label-md text-label-md">Dashboard</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-150" href="{{DATA:SCREEN:SCREEN_9}}"><span class="material-symbols-outlined">domain</span><span class="font-label-md text-label-md">Departments</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-150" href="{{DATA:SCREEN:SCREEN_32}}"><span class="material-symbols-outlined">category</span><span class="font-label-md text-label-md">Asset Categories</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-150" href="{{DATA:SCREEN:SCREEN_14}}"><span class="material-symbols-outlined">groups</span><span class="font-label-md text-label-md">Employee Directory</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary font-semibold border-r-4 border-primary bg-surface-container-high transition-all" href="{{DATA:SCREEN:SCREEN_11}}"><span class="material-symbols-outlined">inventory_2</span><span class="font-label-md text-label-md">Assets</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-150" href="{{DATA:SCREEN:SCREEN_22}}"><span class="material-symbols-outlined">assignment_ind</span><span class="font-label-md text-label-md">Asset Allocation</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-150" href="{{DATA:SCREEN:SCREEN_21}}"><span class="material-symbols-outlined">swap_horiz</span><span class="font-label-md text-label-md">Transfer Requests</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-150" href="{{DATA:SCREEN:SCREEN_25}}"><span class="material-symbols-outlined">event_available</span><span class="font-label-md text-label-md">Resource Booking</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-150" href="{{DATA:SCREEN:SCREEN_23}}"><span class="material-symbols-outlined">build</span><span class="font-label-md text-label-md">Maintenance</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-150" href="{{DATA:SCREEN:SCREEN_30}}"><span class="material-symbols-outlined">fact_check</span><span class="font-label-md text-label-md">Audit</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-150" href="{{DATA:SCREEN:SCREEN_27}}"><span class="material-symbols-outlined">analytics</span><span class="font-label-md text-label-md">Reports &amp; Analytics</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-150" href="#"><span class="material-symbols-outlined">settings</span><span class="font-label-md text-label-md">Settings</span></a></div>
+<div class="px-6 pt-6 border-t border-outline-variant mt-auto space-y-4">
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded-xl font-label-md flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Asset
+            </button>
+<div class="flex items-center gap-3 text-on-surface-variant px-1">
+<img class="w-10 h-10 rounded-full border border-outline-variant" data-alt="Professional studio portrait of a corporate executive in a neutral environment, using soft high-key lighting to match the minimalist cream and sage color palette of the AssetFlow software interface. The individual is smiling slightly, conveying confidence and accessibility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBa_rZmkFaIxZXnhbP9kkfHK8RfjEyEiUs0w542G8843NrMByWXgbsQszrA8oyaA6IMn11Uh0mJsvBvyumHwKAXvlkvJzmoir0C8Ck0J55qLGJZtiJgO-4BT2oNkbAdcr0uDN-EYROKsdlog_3b2q59VswyFQmPTKhJBWZ_MVnsv55n46lWS3GObFDraNPa8135JhFFV3c7cb7KbetvMY986H3ydU2bX3AL_x6RY8yEqhLVZjK6AkiaiKYmfuESUsgopytW3-uZw2E">
+<div class="flex-1 overflow-hidden">
+<p class="font-label-md text-on-surface truncate">Alex Rivera</p>
+<p class="text-[10px] text-outline">System Admin</p>
+</div>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">logout</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-72 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-bright dark:bg-surface-dim shadow-sm w-full h-16 flex justify-between items-center px-gutter z-40 sticky top-0">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-surface-container-low border-none rounded-full text-body-md focus:ring-2 focus:ring-primary/20 placeholder:text-outline-variant" placeholder="Global search..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low p-2 rounded-full transition-colors">help</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low p-2 rounded-full transition-colors relative">
+                        notifications
+                        <span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface-bright"></span>
+</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low p-2 rounded-full transition-colors">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-8 flex-1 overflow-auto bg-[#fcf9f6]">
+<!-- Page Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Assets</h2>
+<p class="text-on-surface-variant mt-1">Manage and track your organization's physical and digital resources.</p>
+</div>
+<button class="bg-[#B5BDAC] text-white px-6 py-3 rounded-xl font-label-md shadow-[0px_4px_12px_rgba(181,189,172,0.3)] flex items-center gap-2 hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+                    Register Asset
+                </button>
+</div>
+<!-- Dashboard Statistics Bento Grid (Visual Context) -->
+<div class="grid grid-cols-4 gap-6 mb-8">
+<div class="bg-white p-6 rounded-2xl asset-card-shadow border border-[#E2E8F0]">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">inventory</span>
+</div>
+<span class="text-xs font-bold text-[#B5BDAC]">+12%</span>
+</div>
+<p class="text-label-md text-outline">Total Assets</p>
+<h3 class="text-headline-md font-headline-md">1,284</h3>
+</div>
+<div class="bg-white p-6 rounded-2xl asset-card-shadow border border-[#E2E8F0]">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">person_check</span>
+</div>
+<span class="text-xs font-bold text-secondary">82%</span>
+</div>
+<p class="text-label-md text-outline">In Use</p>
+<h3 class="text-headline-md font-headline-md">1,053</h3>
+</div>
+<div class="bg-white p-6 rounded-2xl asset-card-shadow border border-[#E2E8F0]">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-outline">
+<span class="material-symbols-outlined">build</span>
+</div>
+<span class="text-xs font-bold text-error">3 Pending</span>
+</div>
+<p class="text-label-md text-outline">Maintenance</p>
+<h3 class="text-headline-md font-headline-md">14</h3>
+</div>
+<div class="bg-white p-6 rounded-2xl asset-card-shadow border border-[#E2E8F0]">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed-dim flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined">payments</span>
+</div>
+</div>
+<p class="text-label-md text-outline">Net Asset Value</p>
+<h3 class="text-headline-md font-headline-md">$2.4M</h3>
+</div>
+</div>
+<div class="flex gap-8 items-start">
+<!-- Main Asset List Card -->
+<div class="flex-1 bg-white rounded-2xl asset-card-shadow border border-[#E2E8F0] overflow-hidden">
+<!-- Filters Bar -->
+<div class="p-6 border-b border-[#E2E8F0] flex flex-wrap items-center gap-4">
+<div class="flex-1 min-w-[240px] relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-surface-bright border border-[#E2E8F0] rounded-lg text-label-md focus:border-primary-container focus:ring-4 focus:ring-primary-container/10 transition-all outline-none" placeholder="Search by ID or Name..." type="text">
+</div>
+<select class="h-10 px-4 bg-surface-bright border border-[#E2E8F0] rounded-lg text-label-md outline-none">
+<option>Status: All</option>
+<option>Active</option>
+<option>In Use</option>
+<option>Maintenance</option>
+</select>
+<select class="h-10 px-4 bg-surface-bright border border-[#E2E8F0] rounded-lg text-label-md outline-none">
+<option>Category: All</option>
+<option>IT Hardware</option>
+<option>Office Furniture</option>
+<option>Vehicles</option>
+</select>
+<button class="h-10 px-4 flex items-center gap-2 border border-[#E2E8F0] rounded-lg text-label-md hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+                            Date Range
+                        </button>
+</div>
+<!-- Asset Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-outline uppercase tracking-wider text-[10px] font-bold">
+<th class="px-6 py-4">Asset Info</th>
+<th class="px-6 py-4">ID</th>
+<th class="px-6 py-4">Category</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#F1F5F9]">
+<!-- Asset Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors cursor-pointer group" onclick="toggleDetails(true)">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface border border-outline-variant flex-shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="High-resolution product photography of a modern sleek space gray laptop sitting on a minimalist white desk. The lighting is soft and professional, emphasizing the metallic texture and premium quality of the hardware in a clean corporate office environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgBwsgEl-WAGSfGxraNNTm0MWEkflf46YXi1Kj19efyzjkc2XFOe4PYo4MFaaIvPyct1DaOz6SyEmBWOw5CL5tv7SW0xGwQTQJi-70mR6mUky0C2t3DSBE1E3wEat1DsCgrmH2Kqe2kdDBaCTOyebFAt3143f5xADoEAK8iaPqGX5YuZRzJv7Sy0WNaTXOXoDTwmFQCFSE7FyU4oZuy7E9i4ADsvzVqHaJRtghkD3SkdrX6PN7e33vUK4Wl-xCcOhypcs8AuOXdtc">
+</div>
+<div>
+<p class="font-semibold text-on-surface">MacBook Pro M3 Max</p>
+<p class="text-xs text-outline">16-inch, 64GB RAM</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-outline">AF-1024</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[11px] font-bold">IT</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-label-md text-on-surface">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined p-2 hover:bg-surface-container rounded-full text-outline cursor-pointer" title="QR Code">qr_code_2</span>
+<span class="material-symbols-outlined p-2 hover:bg-surface-container rounded-full text-primary cursor-pointer" title="View Details">visibility</span>
+</div>
+</td>
+</tr>
+<!-- Asset Row 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors cursor-pointer group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface border border-outline-variant flex-shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A premium ergonomic office chair with black mesh and polished aluminum base, presented as a high-end catalog item. The background is a soft beige studio setting that matches the AssetFlow brand guidelines, highlighting the functional and sophisticated design of the furniture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSJ9j6UuCF8KkxEiegG85ROQjSybo6O4nNFHrxAaXKuFZ8QzfdbWTe369a-9ZdxKzZz4RnnY0eTICotv0SY06NN2UXtgoXe6sQ0ZQyv0atePYSBvsdu9gMfHqafFhAXb2Ha9sxDzu-ZBKtd35P_sF94VfjpSHp75P9Fz3O79GaFzqG0k7db8NJouKZ9puj_KYzt-Gcn0iLiEpFTelpebuQf-dObH-Eq8NrQxGngDy2UjnkRxpexC67lynvT500iLwrKhJA8j4fbrE">
+</div>
+<div>
+<p class="font-semibold text-on-surface">Herman Miller Aeron</p>
+<p class="text-xs text-outline">Graphite, Size B</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-outline">AF-2089</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant rounded-full text-[11px] font-bold">Furniture</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-400"></span>
+<span class="text-label-md text-on-surface">In Use</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined p-2 hover:bg-surface-container rounded-full text-outline cursor-pointer">qr_code_2</span>
+<span class="material-symbols-outlined p-2 hover:bg-surface-container rounded-full text-primary cursor-pointer">visibility</span>
+</div>
+</td>
+</tr>
+<!-- Asset Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors cursor-pointer group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface border border-outline-variant flex-shrink-0 overflow-hidden text-outline flex items-center justify-center">
+<span class="material-symbols-outlined">image</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface">Dell UltraSharp 32"</p>
+<p class="text-xs text-outline">4K U3223QE</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-outline">AF-1045</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[11px] font-bold">IT</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="text-label-md text-on-surface">Maintenance</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined p-2 hover:bg-surface-container rounded-full text-outline cursor-pointer">qr_code_2</span>
+<span class="material-symbols-outlined p-2 hover:bg-surface-container rounded-full text-primary cursor-pointer">visibility</span>
+</div>
+</td>
+</tr>
+<!-- Asset Row 4 -->
+<tr class="hover:bg-surface-container-lowest transition-colors cursor-pointer group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface border border-outline-variant flex-shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A collection of professional wireless headphones and audio conferencing equipment for a modern workplace. The visual style is crisp and clean, featuring soft shadows and an emphasis on the high-tech, minimalist aesthetic typical of high-end enterprise hardware." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMyULtdIB0fRM63iN-VBolRWvnrlVR0cEL52YwVfElA4ycllSfxizlTbLxI_5BcH-ncPkXvv0hiAk6UCcodcH1Xwjd2Zpv_vhtfbahUgvSexkXoEAiLQBAiS9nbEys6cCIVG74qMcQez9iAsfDz6jRFOU1JG4rNYLjGiYCjp5sT3jC-7rwSSTVsWyH8tIq6-NAjq4zXc6a3me6pdgNEpAk6FP8Uz7SXKAFrz-wWgEb6ynmQvXv8WyUhW6V0pN_ULPl6igiLOby0TQ">
+</div>
+<div>
+<p class="font-semibold text-on-surface">Sony WH-1000XM5</p>
+<p class="text-xs text-outline">Noise Canceling</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-outline">AF-1102</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[11px] font-bold">IT</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-label-md text-on-surface">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined p-2 hover:bg-surface-container rounded-full text-outline cursor-pointer">qr_code_2</span>
+<span class="material-symbols-outlined p-2 hover:bg-surface-container rounded-full text-primary cursor-pointer">visibility</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-6 bg-surface-container-lowest flex items-center justify-between border-t border-[#E2E8F0]">
+<p class="text-label-md text-outline">Showing 1 to 10 of 1,284 assets</p>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-[#E2E8F0] hover:bg-surface-container transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-label-md">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-[#E2E8F0] hover:bg-surface-container transition-colors font-label-md">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-[#E2E8F0] hover:bg-surface-container transition-colors font-label-md">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-[#E2E8F0] hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Asset Details Sidebar (Revealed on click) -->
+<aside class="w-[400px] bg-white rounded-2xl asset-card-shadow border border-[#E2E8F0] hidden sticky top-24" id="details-panel">
+<div class="p-6 border-b border-[#E2E8F0] flex justify-between items-center">
+<h4 class="font-headline-md text-on-surface">Asset Details</h4>
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors" onclick="toggleDetails(false)">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-6 space-y-8 max-h-[calc(100vh-200px)] overflow-y-auto">
+<!-- Preview Image -->
+<div class="aspect-video w-full rounded-xl bg-surface-container overflow-hidden border border-outline-variant relative group">
+<img class="w-full h-full object-cover" data-alt="A close-up studio shot of a high-end laptop, emphasizing the clean lines and premium finish. The lighting creates subtle gradients and highlights the metallic surfaces, fitting perfectly with a high-end enterprise software application design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx1qaPeayLOmPEB34MUVpu3pCf5GHEu4dzRH6XnlPAqVmXk22EpxQCjKZ1KHbs4OQSqsQs1eWUdTakwqa6VJNszX9c11Ja4Awm_uU5llJAcxo7n3Zus_hPnGGgnDMdnTrjpeZ_YUdC--f2GOK7iuA-rZxKC2a_fYxJDUMiFyATA3r2EdbBdGAfCuOpb7W5Vx13OTOF98eQIsEHqr4I-SaYQp5bFMX_EC5F-JAh210P7J2CDJ96eoIkIihLzz0k6yh2W1UPe0Jmhv0">
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="bg-white/20 backdrop-blur-md text-white px-4 py-2 rounded-lg font-label-md border border-white/30">View Full Gallery</button>
+</div>
+</div>
+<!-- Core Info -->
+<div>
+<div class="flex justify-between items-start">
+<div>
+<h5 class="text-headline-md font-headline-md">MacBook Pro M3 Max</h5>
+<p class="text-label-md text-outline">AF-1024 • IT Hardware</p>
+</div>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold">Active</span>
+</div>
+</div>
+<!-- QR Code Preview Section -->
+<div class="p-4 bg-surface-container-low rounded-xl flex items-center gap-4">
+<div class="w-20 h-20 bg-white p-2 rounded-lg border border-outline-variant flex items-center justify-center">
+<!-- Simulated QR Code -->
+<div class="w-full h-full grid grid-cols-4 gap-1">
+<div class="bg-primary"></div><div class="bg-primary"></div><div class="bg-primary"></div><div class="bg-transparent"></div>
+<div class="bg-primary"></div><div class="bg-transparent"></div><div class="bg-transparent"></div><div class="bg-primary"></div>
+<div class="bg-transparent"></div><div class="bg-primary"></div><div class="bg-primary"></div><div class="bg-transparent"></div>
+<div class="bg-primary"></div><div class="bg-transparent"></div><div class="bg-primary"></div><div class="bg-primary"></div>
+</div>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-on-surface">Asset QR Code</p>
+<p class="text-[10px] text-outline mb-2">Unique identifier for physical scan tracking.</p>
+<button class="text-primary text-[11px] font-bold flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm">download</span> Download PDF
+                                </button>
+</div>
+</div>
+<!-- History Timeline -->
+<div>
+<h6 class="text-label-md font-bold uppercase tracking-widest text-outline mb-4">Lifecycle History</h6>
+<div class="space-y-6 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant">
+<!-- Event 1 -->
+<div class="flex gap-4 relative">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white z-10">
+<span class="material-symbols-outlined text-[14px]">done</span>
+</div>
+<div>
+<p class="text-label-md font-bold text-on-surface">Registered</p>
+<p class="text-xs text-outline">Oct 24, 2023 • System Admin</p>
+<p class="text-xs text-on-surface-variant mt-1">Asset added to inventory at London Hub.</p>
+</div>
+</div>
+<!-- Event 2 -->
+<div class="flex gap-4 relative">
+<div class="w-6 h-6 rounded-full bg-secondary flex items-center justify-center text-white z-10">
+<span class="material-symbols-outlined text-[14px]">person</span>
+</div>
+<div>
+<p class="text-label-md font-bold text-on-surface">Allocated</p>
+<p class="text-xs text-outline">Oct 26, 2023 • IT Dept</p>
+<p class="text-xs text-on-surface-variant mt-1">Assigned to Sarah Chen (Product Design).</p>
+</div>
+</div>
+<!-- Event 3 -->
+<div class="flex gap-4 relative">
+<div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-outline z-10">
+<span class="material-symbols-outlined text-[14px]">build</span>
+</div>
+<div>
+<p class="text-label-md font-bold text-outline">Maintenance (Upcoming)</p>
+<p class="text-xs text-outline">Scheduled for Apr 24, 2024</p>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4 grid grid-cols-2 gap-4">
+<button class="w-full py-3 bg-surface-container text-on-surface-variant rounded-xl font-label-md hover:bg-surface-container-high transition-colors">Edit Asset</button>
+<button class="w-full py-3 border border-primary text-primary rounded-xl font-label-md hover:bg-primary/5 transition-colors">Transfer</button>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<script>
+        function toggleDetails(show) {
+            const panel = document.getElementById('details-panel');
+            if (show) {
+                panel.classList.remove('hidden');
+                panel.classList.add('animate-in', 'fade-in', 'slide-in-from-right-10', 'duration-300');
+            } else {
+                panel.classList.add('hidden');
+            }
+        }
+
+        // Interactivity simulation
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', function() {
+                // Visual feedback for selection
+                document.querySelectorAll('tbody tr').forEach(r => r.classList.remove('bg-surface-container-low', 'border-l-4', 'border-primary'));
+                this.classList.add('bg-surface-container-low', 'border-l-4', 'border-primary');
+            });
+        });
+    </script>
+
+
+
+</body></html>
