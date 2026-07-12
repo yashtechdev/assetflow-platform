@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AssetCentral - Activity Logs</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#eae8e5",
+                        "on-primary-fixed-variant": "#41493c",
+                        "tertiary-fixed": "#f5dce4",
+                        "primary-fixed": "#dde5d3",
+                        "secondary-fixed": "#d9e6d5",
+                        "on-secondary-container": "#596658",
+                        "tertiary": "#6c5961",
+                        "surface-tint": "#596153",
+                        "primary-fixed-dim": "#c1c9b8",
+                        "secondary-fixed-dim": "#bdcab9",
+                        "on-background": "#1c1c1a",
+                        "surface-container-highest": "#e5e2df",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#1c1c1a",
+                        "on-primary-container": "#454d3f",
+                        "surface": "#fcf9f6",
+                        "inverse-primary": "#c1c9b8",
+                        "on-tertiary-container": "#56454c",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f3f0ee",
+                        "surface-container-low": "#f6f3f0",
+                        "surface-variant": "#e5e2df",
+                        "outline-variant": "#c5c7bf",
+                        "surface-dim": "#dcd9d7",
+                        "outline": "#757871",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#f0edeb",
+                        "inverse-surface": "#31302f",
+                        "primary-container": "#b5bdac",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#d8c0c9",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "background": "#fcf9f6",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#d6e4d2",
+                        "on-secondary-fixed": "#131e13",
+                        "on-primary-fixed": "#171e13",
+                        "surface-bright": "#fcf9f6",
+                        "on-tertiary-fixed": "#25181e",
+                        "secondary": "#556254",
+                        "on-tertiary-fixed-variant": "#534249",
+                        "tertiary-container": "#cbb4bc",
+                        "on-surface-variant": "#454841",
+                        "on-secondary": "#ffffff",
+                        "primary": "#596153",
+                        "on-secondary-fixed-variant": "#3e4a3d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "lg": "48px",
+                        "margin": "32px",
+                        "xl": "64px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0px 20px 40px rgba(62, 74, 61, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #b5bdac;
+            border-radius: 10px;
+        }
+        body {
+            background-color: #fcf9f6;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(181, 189, 172, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(89, 97, 83, 0.05) 0px, transparent 50%);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Side Navigation Bar -->
+<aside class="h-screen w-64 fixed left-0 top-0 flex flex-col p-gutter bg-surface/70 dark:bg-surface-dim/70 backdrop-blur-xl border-r border-white/20 shadow-[0px_20px_40px_rgba(62,74,61,0.05)] z-50">
+<div class="mb-lg">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-semibold text-primary dark:text-primary-fixed-dim">AssetCentral</h1>
+<p class="font-label-md text-label-md opacity-70">Enterprise EAM</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-2 overflow-y-auto custom-scrollbar">
+<!-- Nav Item Logic: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 transition-colors text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-low/50 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 transition-colors text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-low/50 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-md">Assets</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 transition-colors text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-low/50 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">move_up</span>
+<span class="font-body-md">Transfers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 transition-colors text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-low/50 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-body-md">Audit</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 transition-colors text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-low/50 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-body-md">Bookings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 transition-colors text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-low/50 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">build</span>
+<span class="font-body-md">Maintenance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 transition-colors text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-low/50 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-body-md">Reports</span>
+</a>
+<!-- Active Tab: Activity Logs -->
+<a class="flex items-center gap-3 px-4 py-3 transition-all duration-200 text-primary dark:text-primary-fixed-dim font-bold bg-secondary-container/50 dark:bg-secondary-container/20 rounded-lg shadow-sm active:scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-body-md">Activity Logs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 transition-colors text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-low/50 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-gutter border-t border-white/20">
+<div class="flex items-center gap-sm">
+<img class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/20" data-alt="A professional portrait of a senior department head, mid-50s, wearing business casual attire with a friendly and authoritative expression. The background is a blurred high-end corporate office with soft natural lighting and sage green accents, matching a modern glassmorphism aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSGk1LnlqnZ4t_NOgJo8Y7lnO2KAFR2TDFwTYpIGgeeXVK5MPZQ51XbE1mjreG5XIvX2aqQ-hPmqCST56rJpeNRs-G98fvw5mDP2ZHgSAo-85uikMoWAv-xOcfqYFqLXu-WN8_hAfauZhAyqgHRK_hp7gq1AxwdLzU-hsqRTx5q9PBkKAoTPAWx8qleKVxxQT2ZNF8n7oWKsEEbOS7ynajoJotiMbZzhoVXaifCa72JZFSfROfwQ9BqGyqOa7cZcnNJnS9th4E4s0"/>
+<div class="overflow-hidden">
+<p class="font-label-md text-label-md font-bold truncate text-on-surface">Marcus Thorne</p>
+<p class="font-label-sm text-label-sm opacity-60 truncate">Head of Operations</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Top App Bar -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface/70 dark:bg-surface-dim/70 backdrop-blur-xl border-b border-white/20 shadow-sm z-40 flex justify-between items-center px-margin">
+<div class="flex items-center gap-md flex-1">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full font-body-md focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-outline/60" placeholder="Search logs, users, or actions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 hover:bg-surface-container-low/50 rounded-full transition-transform duration-150 ease-in-out active:scale-90 relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 hover:bg-surface-container-low/50 rounded-full transition-transform duration-150 ease-in-out active:scale-90">
+<span class="material-symbols-outlined text-on-surface-variant">help_outline</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-2 cursor-pointer group">
+<span class="font-label-md text-label-md text-primary">FY24 Period 3</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-y-0.5 transition-transform">expand_more</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pl-64 pt-16 min-h-screen">
+<div class="p-margin max-w-[1600px] mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-lg gap-md">
+<div>
+<nav class="flex items-center gap-2 text-label-md font-label-md text-outline mb-2">
+<span>Main</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary">Activity Logs</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">System Activity Audit</h2>
+<p class="text-on-surface-variant mt-1">Real-time oversight of all enterprise asset transactions and administrative actions.</p>
+</div>
+<div class="flex items-center gap-sm">
+<button class="flex items-center gap-2 px-gutter py-3 bg-primary text-on-primary rounded-xl font-body-md font-semibold shadow-sm hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined">download</span>
+                        Export Report
+                    </button>
+</div>
+</div>
+<!-- Bento Stats / Summary -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md mb-lg">
+<div class="glass-card rounded-[24px] p-gutter flex items-start gap-md">
+<div class="w-12 h-12 rounded-2xl bg-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">monitoring</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-outline">TOTAL EVENTS</p>
+<h3 class="text-headline-md font-headline-md">12,842</h3>
+<p class="text-label-sm text-secondary flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                            +12% this week
+                        </p>
+</div>
+</div>
+<div class="glass-card rounded-[24px] p-gutter flex items-start gap-md">
+<div class="w-12 h-12 rounded-2xl bg-tertiary-container/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">security</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-outline">SECURITY ALERTS</p>
+<h3 class="text-headline-md font-headline-md">24</h3>
+<p class="text-label-sm text-error flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                            3 unresolved
+                        </p>
+</div>
+</div>
+<div class="glass-card rounded-[24px] p-gutter flex items-start gap-md">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">group</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-outline">ACTIVE USERS</p>
+<h3 class="text-headline-md font-headline-md">156</h3>
+<p class="text-label-sm text-outline flex items-center gap-1 mt-1">
+                            Current session
+                        </p>
+</div>
+</div>
+<div class="glass-card rounded-[24px] p-gutter flex items-start gap-md">
+<div class="w-12 h-12 rounded-2xl bg-outline-variant/30 flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">speed</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-outline">AVG LATENCY</p>
+<h3 class="text-headline-md font-headline-md">48ms</h3>
+<p class="text-label-sm text-secondary flex items-center gap-1 mt-1">
+                            System healthy
+                        </p>
+</div>
+</div>
+</div>
+<!-- Table Filters & Search -->
+<div class="glass-card rounded-[24px] p-md mb-md flex flex-wrap items-center gap-md">
+<div class="flex-1 min-w-[200px] flex items-center gap-sm px-4 py-2 bg-surface-container-low rounded-xl border border-outline-variant/30">
+<span class="material-symbols-outlined text-outline">filter_list</span>
+<select class="bg-transparent border-none focus:ring-0 text-body-md w-full">
+<option>All Action Categories</option>
+<option>Security</option>
+<option>Asset Management</option>
+<option>Maintenance</option>
+<option>Financial</option>
+</select>
+</div>
+<div class="flex-1 min-w-[200px] flex items-center gap-sm px-4 py-2 bg-surface-container-low rounded-xl border border-outline-variant/30">
+<span class="material-symbols-outlined text-outline">calendar_today</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full" placeholder="Date Range: Last 7 Days" type="text"/>
+</div>
+<div class="flex-1 min-w-[200px] flex items-center gap-sm px-4 py-2 bg-surface-container-low rounded-xl border border-outline-variant/30">
+<span class="material-symbols-outlined text-outline">person_search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full" placeholder="Filter by User..." type="text"/>
+</div>
+<button class="px-gutter py-2 border border-primary text-primary rounded-xl font-body-md hover:bg-primary/5 transition-colors active:scale-95">
+                    Reset
+                </button>
+</div>
+<!-- Main Log Table -->
+<div class="glass-card rounded-[24px] overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-highest/50 border-b border-outline-variant/20">
+<th class="px-gutter py-4 font-label-md text-label-md text-outline uppercase tracking-wider">User</th>
+<th class="px-gutter py-4 font-label-md text-label-md text-outline uppercase tracking-wider">Action</th>
+<th class="px-gutter py-4 font-label-md text-label-md text-outline uppercase tracking-wider">Department</th>
+<th class="px-gutter py-4 font-label-md text-label-md text-outline uppercase tracking-wider">Timestamp</th>
+<th class="px-gutter py-4 font-label-md text-label-md text-outline uppercase tracking-wider">IP Address</th>
+<th class="px-gutter py-4 font-label-md text-label-md text-outline uppercase tracking-wider">Status</th>
+<th class="px-gutter py-4 text-right"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-gutter py-4">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 overflow-hidden ring-1 ring-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="A close-up professional headshot of a young woman with glasses and an approachable smile, wearing a modern knit sweater. The lighting is warm and natural, set against a blurred office environment with sage and cream tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpbsBzhO1LhxHrZP3atR5KDVcBhL-CZD13q3owvDmkiyFUdLN1e0-a5odJjCv_KIxjQIFVJoYrOGdcvh3C_Vusf8xBY8SZ_JrGQD7PIrST738ybrWZRksIZu09K-Rt2tGLtpYPSjHlnjOcAcxVi_36iG1rpaFXwGX6AlcIMpXJKr7DXDun0yfp5U1FTw_l9qCGqUmdO0jnug3F5fzi0hTo0jm7O34aAuqYCIfknFE8Cuqyh5nq2Oo6WF9IFvn3dtMO71_2OOmAXYE"/>
+</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Elena Rodriguez</p>
+<p class="text-label-sm text-outline">Lead Technician</p>
+</div>
+</div>
+</td>
+<td class="px-gutter py-4">
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface">Asset Allocation Approved</span>
+<span class="text-label-sm text-primary">#AST-9902 (Workstation Pro)</span>
+</div>
+</td>
+<td class="px-gutter py-4">
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm font-label-md text-on-surface-variant">IT Operations</span>
+</td>
+<td class="px-gutter py-4">
+<div class="flex flex-col">
+<span class="font-body-md">Oct 24, 2023</span>
+<span class="text-label-sm text-outline">09:42:15 AM</span>
+</div>
+</td>
+<td class="px-gutter py-4">
+<code class="text-label-md text-outline bg-surface-container-low px-2 py-0.5 rounded">192.168.1.104</code>
+</td>
+<td class="px-gutter py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/30 text-on-secondary-container text-label-sm font-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                        Success
+                                    </span>
+</td>
+<td class="px-gutter py-4 text-right">
+<button class="p-2 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-surface-container rounded-full">
+<span class="material-symbols-outlined text-outline">info</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-gutter py-4">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 overflow-hidden ring-1 ring-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="A portrait of a male professional in his 40s with a neatly trimmed beard and a confident expression. He is wearing a minimalist dark gray blazer. The aesthetic features soft glassmorphism textures and a professional, calm lighting scheme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCTt2jCwtMZChLxd3aZ8sn0JlMIfN5EJwLPYAxr6NYd1237jCA7gksx5vHOxzxuywnjJPZaLAYnEMfZIAcsV0I7gAGOl9IVQXBUCvCgOr1CpTSN1nZTpHEfp4lqtBhnDM6X0tpJTm-_GXLEWStHdlKaRbf-bdTdooAyTJ4-jUUWzGGVfeSxtV29zF3gVKyy5AoWSYCvG7i6ONssgF2p_Yb2cV-C8FGqAvQQMa_FRZlUaEZqfXyay5c7NGbjvwvV4GELIHZlhQ6m9c"/>
+</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">James Wilson</p>
+<p class="text-label-sm text-outline">Security Officer</p>
+</div>
+</div>
+</td>
+<td class="px-gutter py-4">
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface">Unauthorized Login Attempt</span>
+<span class="text-label-sm text-error">Critical Alert - Admin Panel</span>
+</div>
+</td>
+<td class="px-gutter py-4">
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm font-label-md text-on-surface-variant">Infrastructure</span>
+</td>
+<td class="px-gutter py-4">
+<div class="flex flex-col">
+<span class="font-body-md">Oct 24, 2023</span>
+<span class="text-label-sm text-outline">08:12:04 AM</span>
+</div>
+</td>
+<td class="px-gutter py-4">
+<code class="text-label-md text-outline bg-error-container/20 px-2 py-0.5 rounded text-error font-bold">45.23.118.9</code>
+</td>
+<td class="px-gutter py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                        Blocked
+                                    </span>
+</td>
+<td class="px-gutter py-4 text-right">
+<button class="p-2 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-surface-container rounded-full">
+<span class="material-symbols-outlined text-outline">info</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-gutter py-4">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 overflow-hidden ring-1 ring-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="A smiling professional woman of South Asian descent in her late 20s, wearing a crisp white blouse. Background is a bright, ethereal office lobby with translucent glass panels and lush indoor greenery, consistent with a sage green corporate theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIZ_tzYSpvlfnolF70T73aqGdB16kyjrSX95UocHtVUxMM6RzzhaG8EOQBAaq8VSqSlaMP-SmcGOX8RN9bE0jX_z8dMCUCAuPqptPxZcHgl7aQarpCSDtRiOCJoLrZxIkkYDAjCPgmi8l3OoL-mvPhVT7df44XVJWKYwViKt2IbGMODCoo85vp9gYZ05ccovwXStvsHKYwuLGWN5iAS2Dqmn12Mzmo_wZ5wU6py_9wJzGhrfLdE_Di9RiW5bXtCII42T1bry4eqKk"/>
+</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Priya Sharma</p>
+<p class="text-label-sm text-outline">Maintenance Manager</p>
+</div>
+</div>
+</td>
+<td class="px-gutter py-4">
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface">Maintenance Schedule Modified</span>
+<span class="text-label-sm text-primary">Air Filtration System #V-04</span>
+</div>
+</td>
+<td class="px-gutter py-4">
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm font-label-md text-on-surface-variant">Facilities</span>
+</td>
+<td class="px-gutter py-4">
+<div class="flex flex-col">
+<span class="font-body-md">Oct 23, 2023</span>
+<span class="text-label-sm text-outline">04:45:32 PM</span>
+</div>
+</td>
+<td class="px-gutter py-4">
+<code class="text-label-md text-outline bg-surface-container-low px-2 py-0.5 rounded">10.0.0.85</code>
+</td>
+<td class="px-gutter py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/30 text-on-secondary-container text-label-sm font-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                        Success
+                                    </span>
+</td>
+<td class="px-gutter py-4 text-right">
+<button class="p-2 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-surface-container rounded-full">
+<span class="material-symbols-outlined text-outline">info</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-gutter py-4">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 overflow-hidden ring-1 ring-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="A portrait of a male professional in his early 30s with short hair and a focused look, wearing a black turtleneck. The lighting is soft and studio-quality, emphasizing a professional and modern look against a subtle, light-colored background with a sage tint." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAAxzh0Mo6OywVrcJx8iBK_w5_jP62OEbtHHteBMYcbrTMJIDPxweZ26VHT2ZgbjkJKJDD34Dla5md-XGfzUiNbdw-wT1LJVgD-VpiVH-lSku67J2iHGGzmuqR2fnV-So-WBpy1F3rhJgvfuUE8X-GXdJKD2bjTSxkNP1H5aWZl7iF6xhX74RQTMvMLLKA83ldqnuR4L4Ap53wcTyK0i9sP-Y4DzJZKdI6h4tnIQYJ6vLYXuIdaOwWajCY9Ep9c1UwIbgIQLde_bg"/>
+</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Alex Chen</p>
+<p class="text-label-sm text-outline">Inventory Clerk</p>
+</div>
+</div>
+</td>
+<td class="px-gutter py-4">
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface">Batch Assets Imported</span>
+<span class="text-label-sm text-primary">50x Mobile Devices - Q4 Refresh</span>
+</div>
+</td>
+<td class="px-gutter py-4">
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm font-label-md text-on-surface-variant">Procurement</span>
+</td>
+<td class="px-gutter py-4">
+<div class="flex flex-col">
+<span class="font-body-md">Oct 23, 2023</span>
+<span class="text-label-sm text-outline">02:15:11 PM</span>
+</div>
+</td>
+<td class="px-gutter py-4">
+<code class="text-label-md text-outline bg-surface-container-low px-2 py-0.5 rounded">192.168.1.55</code>
+</td>
+<td class="px-gutter py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/30 text-on-secondary-container text-label-sm font-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                        Success
+                                    </span>
+</td>
+<td class="px-gutter py-4 text-right">
+<button class="p-2 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-surface-container rounded-full">
+<span class="material-symbols-outlined text-outline">info</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-gutter py-4 border-t border-outline-variant/10 flex items-center justify-between bg-surface-container/20">
+<p class="text-label-md font-label-md text-outline">Showing 1 to 10 of 1,242 entries</p>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-high transition-colors text-outline">
+<span class="material-symbols-outlined text-[18px]">first_page</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-high transition-colors text-outline">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-on-primary font-bold text-label-md">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-md">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-md">3</button>
+<span class="px-2 text-outline">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-md">125</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-high transition-colors text-outline">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-high transition-colors text-outline">
+<span class="material-symbols-outlined text-[18px]">last_page</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Real-time Feed Component (Asymmetric Layout Extra) -->
+<div class="mt-lg grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<div class="lg:col-span-2 glass-card rounded-[24px] p-gutter relative overflow-hidden">
+<div class="flex items-center justify-between mb-md">
+<h4 class="font-headline-sm text-headline-sm">Activity Heatmap</h4>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary/20"></span>
+<span class="text-label-sm text-outline">Low Activity</span>
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-label-sm text-outline">High Activity</span>
+</div>
+</div>
+<!-- Simplified Visual Representation -->
+<div class="grid grid-cols-24 gap-1 h-32">
+<!-- Generates a dummy heat map grid -->
+<script>
+                            const container = document.currentScript.parentElement;
+                            for (let i = 0; i < 24 * 7; i++) {
+                                const opacity = Math.random();
+                                const div = document.createElement('div');
+                                div.className = 'rounded-sm transition-all hover:scale-110 cursor-pointer';
+                                div.style.backgroundColor = `rgba(89, 97, 83, ${opacity})`;
+                                container.appendChild(div);
+                            }
+                        </script>
+</div>
+<div class="flex justify-between mt-2 text-label-sm text-outline uppercase tracking-widest px-1">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</div>
+<div class="glass-card rounded-[24px] p-gutter">
+<h4 class="font-headline-sm text-headline-sm mb-md">Recent Alerts</h4>
+<div class="space-y-4">
+<div class="p-3 bg-error-container/10 border-l-4 border-error rounded-r-xl flex gap-sm">
+<span class="material-symbols-outlined text-error mt-1">dangerous</span>
+<div>
+<p class="font-body-md font-bold text-on-surface">Server Access Denied</p>
+<p class="text-label-sm text-on-surface-variant">Unusual IP activity detected from Region-X</p>
+<p class="text-[10px] text-outline mt-1">2 mins ago</p>
+</div>
+</div>
+<div class="p-3 bg-secondary-container/10 border-l-4 border-secondary rounded-r-xl flex gap-sm">
+<span class="material-symbols-outlined text-secondary mt-1">update</span>
+<div>
+<p class="font-body-md font-bold text-on-surface">System Backup Complete</p>
+<p class="text-label-sm text-on-surface-variant">Cloud redundancy sync successful (4.2GB)</p>
+<p class="text-[10px] text-outline mt-1">45 mins ago</p>
+</div>
+</div>
+<div class="p-3 bg-primary-container/10 border-l-4 border-primary rounded-r-xl flex gap-sm">
+<span class="material-symbols-outlined text-primary mt-1">info</span>
+<div>
+<p class="font-body-md font-bold text-on-surface">New Department Added</p>
+<p class="text-label-sm text-on-surface-variant">Creative Ops' hierarchy is now live</p>
+<p class="text-[10px] text-outline mt-1">1 hour ago</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-gutter py-2 text-primary font-bold text-label-md border border-primary/20 rounded-xl hover:bg-primary/5 transition-colors">
+                        View All Alerts
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Micro-interaction Scripts -->
+<script>
+        // Simple hover effect for glass cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+                card.style.transition = 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+
+        // Search Bar Focus Effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+    </script>
+</body>
+</html>
